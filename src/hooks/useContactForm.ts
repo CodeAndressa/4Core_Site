@@ -6,7 +6,7 @@ import { contactFormSchema } from '@/lib/validators'
 import type { ContactFormValues } from '@/lib/validators'
 import type { ContactApiResponse } from '@/types/contact'
 import { trackFormSubmit, trackFormView } from '@/lib/tracking/trackEvent'
-import { fireGoogleAdsConversion } from '@/lib/tracking/gtagConversion'
+import { trackMarketingConversion } from '@/lib/tracking/marketingPixels'
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
 
@@ -76,7 +76,7 @@ export function useContactForm(): UseContactFormReturn {
         if (pathname) {
           await trackFormSubmit(pathname, 'contact_form')
         }
-        fireGoogleAdsConversion()
+        trackMarketingConversion('form', 'contato')
       } else {
         setStatus('error')
         setServerMessage(result.message)

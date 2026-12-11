@@ -257,6 +257,7 @@ export default function SolutionsDirectory() {
                 Solicitar diagnóstico gratuito <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
+                data-whatsapp-source="pagina_solucoes"
                 href={getWhatsAppUrl()}
                 target="_blank"
                 className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-green-600 text-white rounded-xl font-semibold hover:bg-green-700 transition-colors"

@@ -4,6 +4,11 @@ import Script from 'next/script'
 import './globals.css'
 import { AppShell } from '@/components/layout/AppShell'
 import { PageViewTracker } from '@/components/tracking/PageViewTracker'
+import { WhatsAppClickTracker } from '@/components/tracking/WhatsAppClickTracker'
+import { MarketingPixels } from '@/components/tracking/MarketingPixels'
+import { SITE_URL } from '@/lib/constants'
+import { company } from '@/data/company'
+import { commercialContacts } from '@/data/contacts'
 
 const inter = Inter({
   variable: '--font-inter',
@@ -18,6 +23,11 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    // './' vira o caminho de cada página (ex.: https://www.4core.site/solucoes/catracas)
+    canonical: './',
+  },
   title: {
     default: '4Core - Especialista em controle de ponto e acesso',
     template: '%s - 4Core',
@@ -42,6 +52,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'pt_BR',
     siteName: '4Core',
+    url: './',
     title: '4Core - Especialista em controle de ponto e acesso',
     description:
       'Relógio de ponto + software: a solução completa para controle de jornada e acesso. Consultoria especializada para RH e DP.',
@@ -50,6 +61,31 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+}
+
+// Dados de empresa local para o Google (aparece em busca e no mapa)
+const localBusinessJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${SITE_URL}/#empresa`,
+  name: '4Core Consultoria',
+  description: company.description,
+  url: SITE_URL,
+  logo: `${SITE_URL}/images/logo-purple.png`,
+  image: `${SITE_URL}/opengraph-image`,
+  email: company.email,
+  telephone: `+${commercialContacts.primary}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: company.address.city,
+    addressRegion: company.address.state,
+    addressCountry: 'BR',
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Curitiba' },
+    { '@type': 'AdministrativeArea', name: 'Região Metropolitana de Curitiba' },
+  ],
+  sameAs: [company.social.instagram, company.social.linkedin],
 }
 
 export default function RootLayout({
@@ -90,9 +126,15 @@ export default function RootLayout({
             }
           `}
         </Script>
+        <MarketingPixels />
       </head>
       <body className="min-h-screen flex flex-col antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        />
         <PageViewTracker />
+        <WhatsAppClickTracker />
         <AppShell>{children}</AppShell>
       </body>
     </html>

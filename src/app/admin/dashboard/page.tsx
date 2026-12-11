@@ -22,7 +22,6 @@ export default function DashboardPage() {
     end: new Date().toISOString(),
   })
   const [stats, setStats] = useState<any>(null)
-  const [populating, setPopulating] = useState(false)
 
   const router = useRouter()
   const supabase = createClient()
@@ -94,30 +93,6 @@ export default function DashboardPage() {
     }
   }
 
-  const handlePopulateData = async () => {
-    if (!confirm('Isso irá adicionar dados de teste dos últimos 30 dias. Continuar?')) {
-      return
-    }
-
-    setPopulating(true)
-    try {
-      const response = await fetch('/api/analytics/populate', { method: 'POST' })
-      const result = await response.json()
-
-      if (result.success) {
-        alert(`✅ Sucesso! ${result.data.eventsCreated} eventos criados em ${result.data.sessionsCreated} sessões.`)
-        await fetchStats()
-        await fetchDashboard()
-      } else {
-        alert(`❌ Erro: ${result.error}`)
-      }
-    } catch (error) {
-      alert('❌ Erro ao popular dados')
-    } finally {
-      setPopulating(false)
-    }
-  }
-
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
@@ -174,13 +149,6 @@ export default function DashboardPage() {
 
             <div className="flex gap-2">
               <button
-                onClick={handlePopulateData}
-                disabled={populating}
-                className="px-4 py-2 text-sm font-medium text-white bg-purple-600 rounded-lg hover:bg-purple-700 transition disabled:opacity-50"
-              >
-                {populating ? '⏳ Populando...' : '🎲 Popular Dados'}
-              </button>
-              <button
                 onClick={handleLogout}
                 className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition"
               >
@@ -206,21 +174,7 @@ export default function DashboardPage() {
                 : 'Não há eventos registrados no banco de dados.'}
             </p>
             
-            <div className="grid md:grid-cols-2 gap-4 max-w-3xl mx-auto mb-6">
-              <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
-                <p className="text-sm font-semibold text-purple-900 mb-2">🎲 Opção 1: Dados de Teste</p>
-                <p className="text-sm text-purple-700 mb-3">
-                  Clique em &quot;Popular Dados&quot; no topo para gerar 30 dias de dados realistas.
-                </p>
-                <button
-                  onClick={handlePopulateData}
-                  disabled={populating}
-                  className="w-full px-4 py-2 text-sm font-medium text-white bg-purple-600 rounded-lg hover:bg-purple-700 transition disabled:opacity-50"
-                >
-                  {populating ? '⏳ Populando...' : '🎲 Popular Dados Agora'}
-                </button>
-              </div>
-
+            <div className="max-w-md mx-auto mb-6">
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
                 <p className="text-sm font-semibold text-blue-900 mb-2">🌐 Opção 2: Dados Reais</p>
                 <p className="text-sm text-blue-700 mb-1">

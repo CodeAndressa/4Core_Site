@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react'
 import Image from 'next/image'
 import { ConversationState } from '@/lib/services/chatbotService'
 import { Solution } from '@/lib/knowledgeBase'
+import { openWhatsApp } from '@/lib/tracking/whatsapp'
 
 interface Message {
   role: 'user' | 'assistant'
@@ -237,7 +238,7 @@ export function Chatbot({
                         : `Olá! Gostaria de falar com um especialista sobre ${solution.name}`
                       const whatsappNumber = '5541988035657'
                       const whatsappMessage = encodeURIComponent(summary)
-                      window.open(`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`, '_blank')
+                      openWhatsApp(`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`, 'chat')
                     }}
                     className="w-full bg-white border-2 border-purple-200 hover:border-purple-400 rounded-lg p-3 text-left transition-all hover:shadow-md group"
                   >
@@ -277,7 +278,7 @@ export function Chatbot({
                         ? generateWhatsAppSummary(conversationState)
                         : 'Olá! Vim do chat do site e gostaria de falar com um especialista.'
                       const message = encodeURIComponent(summary)
-                      window.open(`https://wa.me/5541988476431?text=${message}`, '_blank')
+                      openWhatsApp(`https://wa.me/5541988476431?text=${message}`, 'chat')
                     }}
                     className="w-full bg-green-500 hover:bg-green-600 text-white rounded-lg px-4 py-3 flex items-center justify-center gap-2 transition-all font-medium text-sm shadow-sm hover:shadow-md"
                   >
@@ -293,7 +294,7 @@ export function Chatbot({
                         ? generateWhatsAppSummary(conversationState)
                         : 'Olá! Vim do chat do site e gostaria de falar com um especialista.'
                       const message = encodeURIComponent(summary)
-                      window.open(`https://wa.me/5541988035657?text=${message}`, '_blank')
+                      openWhatsApp(`https://wa.me/5541988035657?text=${message}`, 'chat')
                     }}
                     className="w-full bg-green-500 hover:bg-green-600 text-white rounded-lg px-4 py-3 flex items-center justify-center gap-2 transition-all font-medium text-sm shadow-sm hover:shadow-md"
                   >
@@ -309,7 +310,7 @@ export function Chatbot({
                         ? generateWhatsAppSummary(conversationState)
                         : 'Olá! Vim do chat do site e preciso de suporte.'
                       const message = encodeURIComponent(summary)
-                      window.open(`https://wa.me/5541989398811?text=${message}`, '_blank')
+                      openWhatsApp(`https://wa.me/5541989398811?text=${message}`, 'chat')
                     }}
                     className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-4 py-3 flex items-center justify-center gap-2 transition-all font-medium text-sm shadow-sm hover:shadow-md"
                   >

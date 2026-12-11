@@ -7,7 +7,7 @@ import { Button } from './Button'
 import { FormField, TextField } from '@/components/ui/form'
 import { leadCaptureSchema } from '@/lib/validators'
 import { trackDiagnosticoComplete, trackLeadCaptured } from '@/lib/tracking/trackEvent'
-import { fireGoogleAdsConversion } from '@/lib/tracking/gtagConversion'
+import { trackMarketingConversion } from '@/lib/tracking/marketingPixels'
 
 interface LeadCaptureModalProps {
   isOpen: boolean
@@ -78,7 +78,7 @@ export function LeadCaptureModal({
 
       trackDiagnosticoComplete(pagePath)
       trackLeadCaptured(pagePath, 'diagnostico')
-      fireGoogleAdsConversion()
+      trackMarketingConversion('form', 'diagnostico')
       setStep('success')
       setTimeout(() => {
         onSuccess?.()
@@ -215,6 +215,7 @@ export function LeadCaptureModal({
                       Nosso time comercial vai entrar em contato com você em breve para apresentar a melhor solução para o seu cenário.
                     </p>
                     <a
+                      data-whatsapp-source="diagnostico_modal"
                       href="https://wa.me/5541988476431"
                       target="_blank"
                       rel="noopener noreferrer"

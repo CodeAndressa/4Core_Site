@@ -84,6 +84,7 @@ export function Hero({ onOpenDiagnostic }: HeroProps) {
             >
               <p className="text-white/60 text-sm font-medium italic">Prefere falar agora?</p>
               <a
+                data-whatsapp-source="hero"
                 href={getWhatsAppUrl('Olá, quero falar com um especialista!')}
                 target="_blank"
                 rel="noopener noreferrer"

@@ -47,6 +47,7 @@ export function CTA() {
                   Solicitar avaliação gratuita <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
                 <Button
+                  data-whatsapp-source="cta_final"
                   href={getWhatsAppUrl()}
                   target="_blank"
                   className="bg-green-600 text-white hover:bg-green-700 px-10 py-6 text-base font-bold border-none cta-glow"

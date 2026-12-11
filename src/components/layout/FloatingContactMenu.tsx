@@ -134,7 +134,7 @@ export function FloatingContactMenu({ onOpenChatbot }: FloatingContactMenuProps)
   }
 
   return (
-    <div style={containerStyle}>
+    <div style={containerStyle} data-whatsapp-source="menu_flutuante">
       {/* Menu Items */}
       <div style={menuItemContainerStyle}>
         {menuItems.map((item) => (

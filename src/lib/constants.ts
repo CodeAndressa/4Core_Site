@@ -22,7 +22,7 @@ export function getWhatsAppUrl(customMessage?: string): string {
 }
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://4core.com.br'
+  (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.4core.site').replace(/\/$/, '')
 
 export const EMPLOYEE_RANGES = [
   { value: '1-50', label: '1 a 50 funcionários' },

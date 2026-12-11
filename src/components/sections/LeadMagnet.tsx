@@ -6,7 +6,8 @@ import { Download, ShieldAlert, CheckCircle2, ChevronRight, FileText } from 'luc
 import { Section } from '@/components/ui/Section'
 import { Container } from '@/components/ui/Container'
 import { useRouter } from 'next/navigation'
-import { fireGoogleAdsConversion } from '@/lib/tracking/gtagConversion'
+import { trackMarketingConversion } from '@/lib/tracking/marketingPixels'
+import { trackFormSubmit } from '@/lib/tracking/trackEvent'
 
 export function LeadMagnet() {
   const router = useRouter()
@@ -42,8 +43,9 @@ export function LeadMagnet() {
       const data = await response.json()
 
       if (response.ok) {
-        // Dispara conversão do Google Ads
-        fireGoogleAdsConversion()
+        // Registra o envio no painel e dispara Google Ads, GA4 e Meta
+        trackFormSubmit(window.location.pathname, 'checklist_portaria_671')
+        trackMarketingConversion('material', 'checklist_portaria_671')
         // Redireciona para a página secreta com o Checklist
         router.push('/materiais/checklist-portaria-671')
       } else {

@@ -303,6 +303,7 @@ export function DiagnosticSection({ isOpen, onClose }: DiagnosticSectionProps) {
                           {recommendation.cta} <ArrowRight className="ml-2 w-5 h-5" />
                         </Button>
                         <Button
+                          data-whatsapp-source="diagnostico"
                           href={getWhatsAppUrl(`Olá! Fiz o diagnóstico no site para minha empresa com ${answers.employees} funcionários. O resultado foi: ${recommendation.title}. Como podemos prosseguir?`)}
                           target="_blank"
                           variant="outline"

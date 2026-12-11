@@ -78,10 +78,11 @@ export function trackPageView(page: string, source?: string) {
 }
 
 // Helper: Track WhatsApp click
-export function trackWhatsAppClick(page: string) {
+export function trackWhatsAppClick(page: string, source?: string) {
   trackEvent({
     type: 'whatsapp_click',
     page,
+    source,
   })
 }
 
