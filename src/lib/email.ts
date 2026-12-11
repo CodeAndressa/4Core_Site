@@ -175,3 +175,81 @@ export async function sendLeadMagnetEmail(
     }
   }
 }
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
+export interface NewLeadNotice {
+  origem: string
+  name?: string | null
+  email?: string | null
+  phone?: string | null
+  company?: string | null
+  employees?: string | null
+  interest?: string | null
+  message?: string | null
+}
+
+/**
+ * Avisa o comercial de qualquer lead novo, venha de onde vier (diagnóstico,
+ * chat ou formulário). Antes só o formulário de contato e o checklist mandavam
+ * e-mail; o diagnóstico e o chat gravavam no banco e ninguém ficava sabendo.
+ */
+export async function notifyNewLead(
+  lead: NewLeadNotice
+): Promise<{ success: boolean; error?: string }> {
+  const contactEmail = process.env.CONTACT_EMAIL
+  if (!contactEmail) {
+    console.error('[email] CONTACT_EMAIL não configurado; aviso de lead não enviado.')
+    return { success: false, error: 'CONTACT_EMAIL ausente' }
+  }
+
+  const linhas: Array<[string, string | null | undefined]> = [
+    ['Origem', lead.origem],
+    ['Nome', lead.name],
+    ['Empresa', lead.company],
+    ['Telefone', lead.phone && !lead.phone.startsWith('SEM-') ? lead.phone : null],
+    ['E-mail', lead.email],
+    ['Nº de funcionários', lead.employees],
+    ['Interesse', lead.interest],
+    ['Mensagem', lead.message],
+  ]
+
+  const corpo = linhas
+    .filter(([, valor]) => valor && String(valor).trim())
+    .map(
+      ([rotulo, valor]) =>
+        `<p style="margin: 6px 0;"><strong>${rotulo}:</strong> ${escapeHtml(String(valor)).replace(/\n/g, '<br>')}</p>`
+    )
+    .join('')
+
+  const whatsapp = lead.phone?.replace(/\D/g, '')
+  const botao = whatsapp && whatsapp.length >= 10
+    ? `<p style="margin-top: 20px;"><a href="https://wa.me/${whatsapp.startsWith('55') ? whatsapp : `55${whatsapp}`}" style="background:#25D366;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold;">Chamar no WhatsApp agora</a></p>`
+    : ''
+
+  try {
+    await createTransporter().sendMail({
+      from: `"Site 4Core" <comercial@4core.site>`,
+      to: contactEmail,
+      replyTo: lead.email && lead.email.includes('@') ? lead.email : undefined,
+      subject: `Novo lead (${lead.origem}) - ${lead.name || lead.company || 'Site 4Core'}`,
+      html: `<!DOCTYPE html><html lang="pt-BR"><body style="font-family: Arial, sans-serif; font-size: 14px; color: #333;">
+        <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+          <h2 style="color: #28044F;">Novo lead no site</h2>
+          <p>Quanto antes o retorno, maior a chance de fechar. Responda ainda hoje.</p>
+          ${corpo}
+          ${botao}
+        </div></body></html>`,
+    })
+    return { success: true }
+  } catch (error) {
+    console.error('[email] Erro ao avisar lead novo:', error)
+    return { success: false, error: 'Falha ao enviar aviso de lead' }
+  }
+}

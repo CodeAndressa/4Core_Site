@@ -169,9 +169,14 @@ export class ChatbotService {
           { role: 'system', content: context },
           ...messages,
         ],
-        model: 'llama-3.3-70b-versatile',
+        // llama-3.3-70b-versatile foi removido do GroqCloud (404 model_not_found).
+        // O gpt-oss raciocina antes de responder e esse raciocínio conta no
+        // limite de tokens: esforço baixo e folga no teto para sobrar resposta.
+        model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
         temperature: 0.7,
-        max_tokens: 150,
+        max_completion_tokens: 1024,
+        reasoning_effort: 'low',
+        include_reasoning: false,
       })
 
       return completion.choices[0]?.message?.content || 'Desculpe, não consegui processar sua mensagem.'

@@ -18,7 +18,7 @@ export function AppShell({ children }: AppShellProps) {
   const pathname = usePathname()
   const isAdminRoute = pathname?.startsWith('/admin')
   const isHomeRoute = pathname === '/'
-  const [chatbotOpen, setChatbotOpen] = useState(isHomeRoute)
+  const [chatbotOpen, setChatbotOpen] = useState(false)
   const [hasMounted, setHasMounted] = useState(false)
 
   // Register Service Worker + Start Web Vitals tracking + Abrir chatbot automaticamente após 3 segundos na HOME
@@ -36,10 +36,16 @@ export function AppShell({ children }: AppShellProps) {
       return
     }
     
-    // Na home, abrir após 3 segundos
+    // Abrir sozinho em 3s cobria a oferta (no celular, a tela inteira) antes
+    // de a pessoa ler. Agora: só no computador, depois de 20s, e nunca de novo
+    // se ela já fechou o chat nesta visita.
+    const isDesktop = window.matchMedia('(min-width: 1024px)').matches
+    if (!isDesktop || sessionStorage.getItem('chatbot_dismissed') === '1') {
+      return
+    }
     const timer = setTimeout(() => {
       setChatbotOpen(true)
-    }, 3000)
+    }, 20000)
     
     return () => clearTimeout(timer)
   }, [isAdminRoute, isHomeRoute])
@@ -58,7 +64,10 @@ export function AppShell({ children }: AppShellProps) {
       />
       <Chatbot 
         isOpen={chatbotOpen} 
-        onClose={() => setChatbotOpen(false)} 
+        onClose={() => {
+          sessionStorage.setItem('chatbot_dismissed', '1')
+          setChatbotOpen(false)
+        }} 
       />
     </>
   )

@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import ChatbotService, { ConversationState } from '@/lib/services/chatbotService'
 import { supabaseAdmin } from '@/lib/supabase'
 import { enforceRateLimit, validateTrustedOrigin } from '@/lib/apiSecurity'
+import { createLead } from '@/lib/services/leadService'
+import { notifyNewLead } from '@/lib/email'
 
 export async function POST(request: NextRequest) {
   const originCheck = validateTrustedOrigin(request)
@@ -37,11 +39,10 @@ export async function POST(request: NextRequest) {
     if (leadJustCaptured) {
       const saveResult = await saveLead(updatedState)
 
+      // Não derruba a conversa: a pessoa acabou de deixar o contato e
+      // receberia "Desculpe, tive um problema" justo nessa hora.
       if (!saveResult.success) {
-        return NextResponse.json(
-          { success: false, error: saveResult.error || 'Erro ao salvar lead do chatbot' },
-          { status: 500 }
-        )
+        console.error('[chatbot] Lead não salvo nem avisado:', saveResult.error)
       }
     }
 
@@ -78,6 +79,44 @@ async function saveLead(state: ConversationState) {
 
     if (error) {
       console.error('Erro ao salvar lead:', error)
+    }
+
+    // A tabela chatbot_leads não aparece no painel de leads (/admin), que lê
+    // só "leads". Copia o contato para lá e avisa o comercial por e-mail.
+    const resumo = state.messages
+      .filter((m) => m.role === 'user')
+      .map((m) => m.content)
+      .join(' | ')
+      .slice(0, 1500)
+    const qualificacao = Object.entries(state.qualificationData)
+      .map(([k, v]) => `${k}: ${v}`)
+      .join('; ')
+
+    const copia = await createLead({
+      name: leadData.name || 'Lead do chat do site',
+      email: leadData.email || undefined,
+      phone: leadData.phone || undefined,
+      company: leadData.company || undefined,
+      message: [qualificacao, `Conversa: ${resumo}`].filter(Boolean).join('\n'),
+      source_page: '/chatbot',
+      source_channel: 'form',
+      interest: leadData.interested_solutions?.join(', ') || 'Chat do site',
+    })
+    if (!copia.success) {
+      console.error('[chatbot] Erro ao copiar lead para leads:', copia.error)
+    }
+
+    const aviso = await notifyNewLead({
+      origem: 'Chat do site',
+      name: leadData.name,
+      email: leadData.email,
+      phone: leadData.phone,
+      company: leadData.company,
+      interest: leadData.interested_solutions?.join(', '),
+      message: `${qualificacao ? qualificacao + '\n' : ''}O que a pessoa escreveu: ${resumo}`,
+    })
+
+    if (error && !copia.success && !aviso.success) {
       return { success: false as const, error: error.message }
     }
 

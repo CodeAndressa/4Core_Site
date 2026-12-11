@@ -173,7 +173,7 @@ export function Chatbot({
   }
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 sm:right-auto sm:w-96 h-[85vh] sm:h-[600px] bg-white rounded-2xl shadow-2xl flex flex-col z-[998] border border-gray-200 pointer-events-auto">
+    <div className="fixed bottom-24 sm:bottom-4 left-4 right-4 sm:right-auto sm:w-96 h-[75vh] sm:h-[600px] bg-white rounded-2xl shadow-2xl flex flex-col z-[998] border border-gray-200 pointer-events-auto">
       <div className="bg-gradient-to-r from-purple-600 to-blue-600 text-white p-4 rounded-t-2xl flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center p-1.5">
@@ -348,12 +348,12 @@ export function Chatbot({
             onKeyDown={handleKeyPress}
             placeholder="Digite sua mensagem..."
             disabled={loading}
-            className="flex-1 px-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:bg-gray-100"
+            className="flex-1 min-w-0 px-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-purple-500 disabled:bg-gray-100"
           />
           <button
             onClick={sendMessage}
             disabled={loading || !input.trim()}
-            className="bg-purple-600 text-white px-6 py-2 rounded-full hover:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition font-medium"
+            className="shrink-0 bg-purple-600 text-white px-5 py-2 rounded-full hover:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition font-medium"
           >
             Enviar
           </button>

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createLead, getLeadByEmail } from '@/lib/services/leadService'
 import { enforceRateLimit, requireAuthenticatedUser, validateTrustedOrigin } from '@/lib/apiSecurity'
 import { leadCaptureSchema } from '@/lib/validators'
+import { notifyNewLead } from '@/lib/email'
 
 export async function POST(request: NextRequest) {
   const originCheck = validateTrustedOrigin(request)
@@ -34,7 +35,19 @@ export async function POST(request: NextRequest) {
 
     const leadResult = await createLead(result.data)
 
-    if (!leadResult.success) {
+    // Avisa o comercial mesmo se o banco recusar (ex.: e-mail repetido):
+    // o lead chegou e alguém precisa falar com ele.
+    const aviso = await notifyNewLead({
+      origem: result.data.interest ? `Diagnóstico: ${result.data.interest}` : result.data.source_page,
+      name: result.data.name,
+      email: result.data.email,
+      phone: result.data.phone,
+      company: result.data.company,
+      employees: result.data.employees,
+      message: result.data.message,
+    })
+
+    if (!leadResult.success && !aviso.success) {
       return NextResponse.json(
         {
           success: false,

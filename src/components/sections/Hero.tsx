@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { ShieldCheck, AlertTriangle, CheckCircle2, TrendingUp, Sparkles, MessageCircle } from 'lucide-react'
+import { ShieldCheck, AlertTriangle, CheckCircle2, Sparkles, MessageCircle } from 'lucide-react'
 import { Section } from '@/components/ui/Section'
 import { Container } from '@/components/ui/Container'
 import { Button } from '@/components/ui/Button'
@@ -14,16 +14,11 @@ interface HeroProps {
 }
 
 export function Hero({ onOpenDiagnostic }: HeroProps) {
-  const risks = [
-    { icon: <AlertTriangle className="w-5 h-5" />, text: 'Processos trabalhistas por ponto irregular' },
-    { icon: <AlertTriangle className="w-5 h-5" />, text: 'Multas de até R$ 6 mil por funcionário' },
-    { icon: <AlertTriangle className="w-5 h-5" />, text: 'Dados inconsistentes gerando retrabalho' },
-  ]
-
+  // Uma lista só, com o que a pessoa ganha (antes eram duas: riscos e soluções)
   const solutions = [
-    'Conformidade 100% com Portaria 671',
-    'Implementação técnica correta',
-    'Blindagem jurídica total',
+    'Relógio, software e instalação num só fornecedor',
+    'Configurado conforme a Portaria 671 e integrado à sua folha',
+    'Suporte que acompanha o fechamento do ponto todo mês',
   ]
 
   return (
@@ -58,18 +53,6 @@ export function Hero({ onOpenDiagnostic }: HeroProps) {
               e elimina riscos trabalhistas da sua empresa.
             </p>
 
-            <div className="bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl p-6 mb-8 shadow-lg hover:shadow-xl hover:bg-white/15 transition-all duration-300">
-              <p className="text-sm font-bold text-brand-vibrant mb-4 uppercase tracking-wide">Riscos que você evita:</p>
-              <ul className="space-y-3">
-                {risks.map((risk, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-white/85 text-sm font-medium">
-                    <span className="text-brand-vibrant">{risk.icon}</span>
-                    <span>{risk.text}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
             <ul className="space-y-3 mb-8">
               {solutions.map((benefit) => (
                 <li
@@ -82,18 +65,16 @@ export function Hero({ onOpenDiagnostic }: HeroProps) {
               ))}
             </ul>
 
+            {/* Um caminho principal só: antes eram dois botões de peso igual
+                (formulário e diagnóstico) e o visitante não sabia qual escolher. */}
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button href="/contato" size="lg" className="px-8 py-6 text-base font-bold cta-glow">
-                <TrendingUp className="mr-2 w-5 h-5" />
-                Avaliar meu risco gratuitamente
-              </Button>
               <Button
                 onClick={onOpenDiagnostic}
                 size="lg"
-                className="px-8 py-6 text-base font-black bg-gradient-to-r from-brand-lilac via-white to-brand-lilac text-brand-nebula hover:from-white hover:to-brand-lilac border border-white/35 shadow-[0_18px_42_px_-18px_rgba(123,0,255,0.9)] cta-diagnostic"
+                className="px-8 py-6 text-base font-bold cta-glow"
               >
                 <Sparkles className="mr-2 w-5 h-5" />
-                Fazer diagnóstico rápido
+                Fazer diagnóstico gratuito (2 min)
               </Button>
             </div>
 
@@ -120,7 +101,7 @@ export function Hero({ onOpenDiagnostic }: HeroProps) {
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-brand-vibrant" />
-                <span className="font-semibold">Certificado MTE</span>
+                <span className="font-semibold">REP certificado (Portaria 671)</span>
               </div>
             </div>
           </motion.div>
