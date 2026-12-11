@@ -82,7 +82,7 @@ export function PaginaContato() {
                   <span className="block text-sm text-white/70">Assistente da 4Core, na hora</span>
                 </span>
               </div>
-              <p className="mt-4 mb-5 text-base text-white/85">Qual relógio serve, o que é a Portaria 671, como funciona a instalação.</p>
+              <p className="mt-4 mb-5 text-base text-white/85">Qual relógio serve, o que é a Portaria 671, como funciona a implantação.</p>
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new Event('abrir-chat-4core'))}

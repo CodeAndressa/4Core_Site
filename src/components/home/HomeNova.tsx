@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, MapPin, Plus, ShieldCheck, Wrench } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, MapPin, MessageCircle, Package, Plus, ShieldCheck, Wrench } from 'lucide-react'
 import { getWhatsAppUrl } from '@/lib/constants'
 import { duvidas } from '@/data/duvidas'
 import { LinhaQueDesenha, PalavrasSobem, Reveal } from './movimento'
@@ -73,19 +73,6 @@ export function BotaoOrcamento({
 export function QuemResponde({ claro = false }: { claro?: boolean }) {
   return (
     <div className="flex items-center gap-3">
-      <div className="flex -space-x-2.5">
-        {['larissa', 'danielle'].map((nome) => (
-          <Image
-            key={nome}
-            src={`/images/equipe/${nome}-avatar.webp`}
-            alt=""
-            width={40}
-            height={40}
-            className={`size-10 rounded-full object-cover ring-2 ${claro ? 'ring-white' : 'ring-brand-deep'}`}
-            priority
-          />
-        ))}
-      </div>
       <p className={`text-sm leading-snug ${claro ? 'text-text-secondary' : 'text-white/70'}`}>
         Quem responde é a <strong className={claro ? 'text-brand-deep' : 'text-white'}>Larissa</strong> ou a{' '}
         <strong className={claro ? 'text-brand-deep' : 'text-white'}>Danielle</strong>, do comercial.
@@ -108,15 +95,15 @@ function PrimeiraTela() {
 
           <h1 className="mt-4 text-[2.15rem] leading-[1.05] font-bold tracking-[-0.035em] text-balance sm:text-5xl lg:text-[min(6.6vh,4.4rem)]">
             <PalavrasSobem aoCarregar atraso={0.05}>
-              Relógio de ponto instalado, configurado e{' '}
+              Relógio de ponto facial, sistema e suporte{' '}
               {/* cor sólida: degradê com bg-clip não pega nas palavras animadas uma a uma */}
-              <span className="text-purple-300">ligado à sua folha.</span>
+              <span className="text-purple-300">numa mensalidade só.</span>
             </PalavrasSobem>
           </h1>
 
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg xl:max-w-2xl xl:text-xl">
-            A 4Core cuida do equipamento, do sistema e do fechamento do ponto todo mês. Você não perde dia
-            conferindo planilha.
+            O relógio chega pronto para ligar e a equipe da 4Core guia a implantação pelo WhatsApp. Depois,
+            suporte e manutenção incluídos, dentro da Portaria 671.
           </p>
 
           <div className="mt-6 flex flex-col gap-4">
@@ -153,19 +140,24 @@ function PrimeiraTela() {
 
 const passos = [
   {
-    icone: MapPin,
-    titulo: 'Visita técnica',
-    texto: 'A gente vai até a empresa, entende a jornada da equipe e indica o equipamento certo. Sem empurrar o mais caro.',
+    icone: MessageCircle,
+    titulo: 'Conversa pelo WhatsApp',
+    texto: 'Você conta quantas pessoas batem ponto e como a equipe trabalha. O comercial indica o equipamento certo, sem empurrar o mais caro.',
+  },
+  {
+    icone: Package,
+    titulo: 'O relógio chega pronto para ligar',
+    texto: 'Você recebe o relógio facial e o acesso ao sistema de ponto. Fixa na parede, liga no wifi e pronto.',
   },
   {
     icone: Wrench,
-    titulo: 'Instalação e configuração',
-    texto: 'Relógio na parede, equipe cadastrada, regras de horário e banco de horas configurados e ligados à sua folha.',
+    titulo: 'Implantação guiada',
+    texto: 'A equipe de implantação orienta pelo WhatsApp o cadastro da equipe, dos horários e do banco de horas, no seu ritmo.',
   },
   {
     icone: ShieldCheck,
-    titulo: 'Acompanhamento todo mês',
-    texto: 'No fechamento, a gente confere o espelho de ponto com você e deixa os arquivos da Portaria 671 em dia.',
+    titulo: 'Suporte quando precisar',
+    texto: 'Dúvida no sistema, problema no relógio ou troca do equipamento: você fala com gente no WhatsApp, em horário comercial.',
   },
 ]
 
@@ -177,10 +169,10 @@ export function ComoFunciona({ fundo = 'cinza' }: { fundo?: 'cinza' | 'branco' }
         <Reveal>
           <p className="text-xs font-semibold tracking-[0.18em] text-brand-vibrant uppercase">Como funciona</p>
           <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-brand-deep md:text-5xl">
-            Do relógio na parede à folha fechada.
+            Do primeiro contato ao ponto rodando.
           </h2>
           <p className="mt-4 text-base text-text-secondary md:text-lg">
-            Um fornecedor só para o equipamento, o sistema e o suporte. Quando algo dá errado, você sabe para quem ligar.
+            Um fornecedor só para o equipamento, o sistema e o suporte. Quando algo dá errado, você sabe para quem chamar.
           </p>
         </Reveal>
 
@@ -253,7 +245,7 @@ function Solucoes() {
       <div className={largura}>
         <Reveal className="flex items-end justify-between gap-6">
           <div>
-            <p className="text-xs font-semibold tracking-[0.18em] text-brand-vibrant uppercase">O que a gente instala</p>
+            <p className="text-xs font-semibold tracking-[0.18em] text-brand-vibrant uppercase">O que a gente fornece</p>
             <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-brand-deep md:text-5xl">
               Escolha pelo jeito que a sua equipe trabalha.
             </h2>
@@ -378,11 +370,11 @@ function Solucoes() {
 // ---------------------------------------------------------------- 6. antes e depois
 
 const comparacao = [
-  { tema: 'Quem configura o relógio', sem: 'Você, com o manual na mão', com: 'A 4Core, na sua empresa' },
-  { tema: 'Fechamento do ponto', sem: 'Conferência linha por linha na planilha', com: 'Espelho conferido antes de ir para a folha' },
-  { tema: 'Arquivos da Portaria 671', sem: 'Ninguém sabe onde estão', com: 'Gerados e guardados todo mês' },
-  { tema: 'Folha de pagamento', sem: 'Horas digitadas de novo', com: 'Ligada ao seu sistema de folha' },
-  { tema: 'Quando dá problema', sem: 'Fila de atendimento por e-mail', com: 'WhatsApp direto com o suporte da 4Core' },
+  { tema: 'Equipamento', sem: 'Compra o relógio e paga o conserto à parte', com: 'Relógio incluso, com manutenção e troca' },
+  { tema: 'Configuração', sem: 'Você sozinho, com o manual na mão', com: 'Implantação guiada pelo WhatsApp' },
+  { tema: 'Fechamento do ponto', sem: 'Horas somadas linha por linha na planilha', com: 'Espelho de ponto calculado pelo sistema' },
+  { tema: 'Arquivos da Portaria 671', sem: 'Ninguém sabe onde estão', com: 'AFD e AEJ gerados pelo sistema' },
+  { tema: 'Quando dá problema', sem: 'Fila de atendimento por e-mail', com: 'WhatsApp com o suporte da 4Core' },
 ]
 
 function AntesDepois() {
@@ -395,7 +387,7 @@ function AntesDepois() {
         <Reveal>
           <p className="text-xs font-semibold tracking-[0.18em] text-brand-lilac uppercase">Compare</p>
           <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] md:text-5xl xl:text-6xl">Como fica o seu mês.</h2>
-          <p className="mt-4 hidden max-w-md text-lg text-white/65 lg:block">Troque a chave e veja o que muda em cada parte do fechamento.</p>
+          <p className="mt-4 hidden max-w-md text-lg text-white/65 lg:block">Troque a chave e veja o que muda em cada parte do mês.</p>
         </Reveal>
 
         {/* chave de duas posições */}
@@ -491,6 +483,9 @@ function Duvidas() {
           <div className="mt-8 hidden flex-col gap-4 lg:flex">
             <p className="max-w-sm text-base text-text-secondary">Não achou a sua? Pergunte direto para o comercial.</p>
             <BotaoOrcamento origem="duvidas" className="self-start" />
+            <Link href="/guia" className="mt-2 inline-flex items-center gap-1 self-start text-sm font-semibold text-brand-vibrant hover:underline">
+              Ou leia os guias: ponto obrigatório, REP-P e ponto no celular <ArrowUpRight className="size-4" aria-hidden />
+            </Link>
           </div>
         </Reveal>
 

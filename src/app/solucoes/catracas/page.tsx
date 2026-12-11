@@ -4,7 +4,7 @@ import { SolutionPageTemplate } from '@/components/templates/SolutionPageTemplat
 import { notFound } from 'next/navigation'
 
 export const metadata: Metadata = {
-  title: 'Catracas Eletrônicas | Controle de Fluxo de Pessoas',
+  title: 'Catracas em Curitiba para empresa, academia e condomínio',
   description: 'Linha completa de catracas eletrônicas: Revolution, Fit, Box e PNE. Controle rigoroso de entrada/saída com reconhecimento facial, biometria, RFID e QR Code.',
 }
 

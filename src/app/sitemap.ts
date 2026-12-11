@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/constants'
 import { solutions } from '@/data/solutions'
+import { guias } from '@/data/guias'
 
 /**
  * Geração dinâmica de sitemap para o Next.js.
@@ -15,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/solucoes`, priority: 0.9 },
     { url: `${SITE_URL}/sobre`, priority: 0.8 },
     { url: `${SITE_URL}/contato`, priority: 0.8 },
+    { url: `${SITE_URL}/guia`, priority: 0.7 },
+    ...guias.map((g) => ({ url: `${SITE_URL}/guia/${g.slug}`, priority: 0.7 })),
     { url: `${SITE_URL}/compliance`, priority: 0.6 },
     { url: `${SITE_URL}/privacidade`, priority: 0.5 },
   ].map((route) => ({

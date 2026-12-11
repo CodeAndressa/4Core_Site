@@ -4,7 +4,7 @@ import { SolutionPageTemplate } from '@/components/templates/SolutionPageTemplat
 import { notFound } from 'next/navigation'
 
 export const metadata: Metadata = {
-  title: 'Ponto Web – TopPonto | Gestão de Jornada em Nuvem',
+  title: 'Ponto no celular e na web: sistema TopPonto em nuvem, de Curitiba',
   description: 'Plataforma 100% em nuvem que centraliza marcações de ponto, automatiza cálculos de horas extras e simplifica o fechamento de folha. Integração com os principais ERPs.',
 }
 

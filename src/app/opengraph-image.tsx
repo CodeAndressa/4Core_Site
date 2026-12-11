@@ -30,7 +30,7 @@ export default async function Image() {
         <img src={logoSrc} width={150} height={150} alt="" />
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ fontSize: 60, fontWeight: 700, lineHeight: 1.15, maxWidth: 1040 }}>
-            Relógio de ponto instalado, configurado e integrado à sua folha
+            Relógio de ponto facial, sistema e suporte numa mensalidade só
           </div>
           <div style={{ fontSize: 34, color: '#DFCCFF', marginTop: 28 }}>
             Controle de ponto e acesso em Curitiba e região

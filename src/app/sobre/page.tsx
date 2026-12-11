@@ -4,7 +4,7 @@ import { PaginaSobre } from '@/components/paginas/PaginaSobre'
 export const metadata: Metadata = {
   title: 'Sobre a 4Core',
   description:
-    'Consultoria especializada em conformidade trabalhista e controle de ponto. O relógio é o meio. A conformidade é o fim.',
+    'A 4Core, de Curitiba, fornece relógio de ponto, sistema e suporte numa mensalidade, com implantação guiada pelo WhatsApp. Também catracas, controle de acesso e bastão de ronda.',
 }
 
 export default function Pagina() {

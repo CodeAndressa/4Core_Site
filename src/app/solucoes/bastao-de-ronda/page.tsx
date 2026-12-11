@@ -4,7 +4,7 @@ import { SolutionPageTemplate } from '@/components/templates/SolutionPageTemplat
 import { notFound } from 'next/navigation'
 
 export const metadata: Metadata = {
-  title: 'Bastão de Ronda – Kit Viggia | Controle de Rondas e Segurança',
+  title: 'Bastão de ronda em Curitiba: controle de ronda para vigilância',
   description: 'Kit completo para controle de rondas de segurança patrimonial. Bastão Viggia + iButtons + Software TopRonda. Relatórios detalhados e auditoria inviolável.',
 }
 

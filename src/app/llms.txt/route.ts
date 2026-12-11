@@ -2,6 +2,7 @@ import { SITE_URL } from '@/lib/constants'
 import { company } from '@/data/company'
 import { solutions } from '@/data/solutions'
 import { duvidas } from '@/data/duvidas'
+import { guias } from '@/data/guias'
 import { CONTACTS } from '@/lib/constants/contacts'
 
 // /llms.txt: resumo da 4Core em texto simples, no formato proposto em llmstxt.org.
@@ -14,7 +15,7 @@ export function GET() {
     '',
     `> ${company.description}`,
     '',
-    `Atende ${company.address.city} (${company.address.state}) e região metropolitana. Orçamento e atendimento pelo WhatsApp.`,
+    `Sede em ${company.address.city} (${company.address.state}). Orçamento, implantação e suporte pelo WhatsApp. A 4Core não faz visita técnica: o relógio chega pronto para o cliente instalar, com orientação da equipe.`,
     '',
     '## Soluções',
     '',
@@ -26,6 +27,10 @@ export function GET() {
     '## Perguntas frequentes',
     '',
     ...duvidas.flatMap((d) => [`### ${d.p}`, '', d.r, '']),
+    '## Guias',
+    '',
+    ...guias.flatMap((g) => [`- [${g.titulo}](${SITE_URL}/guia/${g.slug}): ${g.resposta}`]),
+    '',
     '## Contato',
     '',
     ...CONTACTS.comercial.map((c) => `- Comercial (WhatsApp): ${c.phone} ${c.whatsapp}`),
@@ -40,6 +45,7 @@ export function GET() {
     `- [Todas as soluções](${SITE_URL}/solucoes)`,
     `- [Sobre a 4Core](${SITE_URL}/sobre)`,
     `- [Contato](${SITE_URL}/contato)`,
+    `- [Guias](${SITE_URL}/guia)`,
     '',
   ]
   return new Response(linhas.join('\n'), {

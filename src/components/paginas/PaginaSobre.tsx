@@ -18,19 +18,19 @@ const areas = [
   {
     icone: Settings2,
     area: 'Implantação e sistema',
-    texto: 'Instala, cadastra a equipe, configura as regras de jornada e liga o ponto à sua folha.',
+    texto: 'Guia pelo WhatsApp o cadastro da equipe, das regras de jornada e do banco de horas, até o ponto rodar.',
   },
   {
     icone: Headphones,
     area: 'Suporte',
-    texto: 'Atende os chamados depois da instalação e ajuda no fechamento do ponto todo mês.',
+    texto: 'Atende quando você chama: dúvida no sistema, problema no relógio ou troca do equipamento.',
   },
 ]
 
 const principios = [
   {
-    titulo: 'Cada parâmetro conferido',
-    texto: 'Jornada, banco de horas e regras de horário configurados com cuidado, para o espelho de ponto sair certo.',
+    titulo: 'Implantação sem pressa',
+    texto: 'A orientação vai passo a passo, no seu ritmo, para jornada, banco de horas e horários ficarem certos desde o primeiro mês.',
   },
   {
     titulo: 'Ouvir antes de indicar',
@@ -50,12 +50,12 @@ export function PaginaSobre() {
           <p className="text-xs font-semibold tracking-[0.18em] text-brand-lilac uppercase">Sobre a 4Core</p>
           <h1 className="mt-4 max-w-5xl text-[2.15rem] leading-[1.05] font-bold tracking-[-0.035em] text-balance sm:text-5xl lg:text-[min(6.6vh,4.4rem)]">
             <PalavrasSobem aoCarregar atraso={0.05}>
-              Controle de ponto e acesso em Curitiba, <span className="text-purple-300">do equipamento à folha fechada.</span>
+              Controle de ponto e acesso em Curitiba, <span className="text-purple-300">com sistema e suporte.</span>
             </PalavrasSobem>
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
-            A 4Core fornece relógio de ponto, catraca e controle de acesso, instala, configura o sistema e acompanha o
-            fechamento do ponto todo mês. Um fornecedor só, do começo ao fim.
+            A 4Core fornece relógio de ponto, catraca e controle de acesso com o sistema, guia a implantação pelo
+            WhatsApp e dá suporte depois. Um fornecedor só, do começo ao fim.
           </p>
           <div className="mt-7 flex flex-col gap-4">
             <BotaoOrcamento origem="sobre_topo" className="w-full sm:w-auto sm:self-start" />

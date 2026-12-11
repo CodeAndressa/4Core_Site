@@ -14,9 +14,9 @@ import { Check, FileCheck2, ScanFace, Send, Table2 } from 'lucide-react'
 
 const etapas = [
   { icone: ScanFace, titulo: 'Batida registrada no relógio', detalhe: 'facial, sem papel e sem cartão' },
-  { icone: Table2, titulo: 'Espelho de ponto conferido', detalhe: 'faltas, atrasos e horas extras' },
+  { icone: Table2, titulo: 'Espelho de ponto calculado', detalhe: 'faltas, atrasos e horas extras' },
   { icone: FileCheck2, titulo: 'Arquivos da Portaria 671', detalhe: 'AFD e AEJ prontos para fiscalização' },
-  { icone: Send, titulo: 'Integrado à sua folha', detalhe: 'sem digitar nada de novo' },
+  { icone: Send, titulo: 'Arquivo para a sua folha', detalhe: 'exportado pelo sistema de ponto' },
 ] as const
 
 type Fase = 'pilula' | 'etapas' | 'enviando' | 'pronta'
@@ -183,7 +183,7 @@ export function IlhaFechamento() {
             aberta ? 'w-full p-4' : 'w-[272px] px-4 py-3'
           }`}
           role="img"
-          aria-label="Exemplo do fechamento do ponto feito pela 4Core: batida registrada, espelho conferido, arquivos da Portaria 671 gerados e integração com a folha."
+          aria-label="Exemplo do fechamento do ponto no sistema: batida registrada, espelho calculado, arquivos da Portaria 671 gerados e envio para a folha."
         >
           {/* cabeçalho: está sempre lá, na pílula e no painel */}
           <motion.div layout="position" transition={mola} className="flex items-center justify-between gap-3">

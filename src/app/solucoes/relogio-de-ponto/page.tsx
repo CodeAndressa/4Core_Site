@@ -4,7 +4,7 @@ import { SolutionPageTemplate } from '@/components/templates/SolutionPageTemplat
 import { notFound } from 'next/navigation'
 
 export const metadata: Metadata = {
-  title: 'Relógio de Ponto Eletrônico | Facial, Biométrico, Cartão e QR Code',
+  title: 'Relógio de ponto facial em Curitiba: biometria, cartão e QR Code',
   description: 'Linha completa de relógios de ponto eletrônicos certificados (REP-P/REP-C). Reconhecimento facial com IA, biometria digital, cartão RFID e QR Code. Conformidade total com a Portaria 671.',
 }
 

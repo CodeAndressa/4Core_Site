@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     template: '%s - 4Core',
   },
   description:
-    'Relógio de ponto, ponto no celular, catracas e controle de acesso em Curitiba e região. A 4Core instala, configura, liga à sua folha e acompanha o fechamento do ponto. Orçamento pelo WhatsApp.',
+    'Relógio de ponto, ponto no celular, catracas e controle de acesso em Curitiba e região. Relógio facial, sistema de ponto e suporte numa mensalidade, com implantação guiada pelo WhatsApp. Orçamento pelo WhatsApp.',
   keywords: [
     'controle de ponto',
     'relógio de ponto',
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     url: './',
     title: 'Relógio de ponto e controle de acesso em Curitiba | 4Core',
     description:
-      'A 4Core instala relógio de ponto, catracas e controle de acesso, configura o sistema e acompanha o fechamento do ponto. Orçamento pelo WhatsApp.',
+      'Relógio de ponto facial, sistema e suporte numa mensalidade, com implantação guiada pelo WhatsApp. Também catracas e controle de acesso. Orçamento pelo WhatsApp.',
   },
   robots: {
     index: true,

@@ -34,11 +34,11 @@ export function PaginaSolucoesLista() {
           <p className="text-xs font-semibold tracking-[0.18em] text-brand-lilac uppercase">Soluções</p>
           <h1 className="mt-4 max-w-4xl text-[2.15rem] leading-[1.05] font-bold tracking-[-0.035em] text-balance sm:text-5xl lg:text-[min(5.6vh,3.6rem)]">
             <PalavrasSobem aoCarregar atraso={0.05}>
-              Ponto, acesso e ronda, <span className="text-purple-300">instalados e configurados.</span>
+              Ponto, acesso e ronda, <span className="text-purple-300">com sistema e suporte.</span>
             </PalavrasSobem>
           </h1>
           <p className="mt-4 max-w-2xl text-base text-white/70 sm:text-lg">
-            A 4Core fornece o equipamento e o sistema, instala, configura e continua atendendo depois.
+            A 4Core fornece o equipamento e o sistema, guia a implantação pelo WhatsApp e continua atendendo depois.
           </p>
           </div>
           <div className="flex flex-col gap-4 lg:items-end">

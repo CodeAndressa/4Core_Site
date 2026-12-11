@@ -37,7 +37,7 @@ export function Footer() {
               />
             </Link>
             <p className="text-lg lg:text-xl text-white/50 leading-relaxed max-w-sm font-medium">
-              Consultoria técnica especializada em controle de ponto, acesso e segurança jurídica operativa.
+              Relógio de ponto, sistema e suporte numa mensalidade, com implantação guiada pelo WhatsApp. Sede em Curitiba.
             </p>
 
             <div className="flex gap-4">
@@ -69,6 +69,7 @@ export function Footer() {
                 { label: 'Sobre', href: ROUTES.about },
                 { label: 'Soluções', href: '/solucoes' },
                 { label: 'Contato', href: ROUTES.contact },
+                { label: 'Guias', href: '/guia' },
                 { label: 'Área administrativa', href: '/admin/login' },
               ].map((link) => (
                 <li key={link.href}>
