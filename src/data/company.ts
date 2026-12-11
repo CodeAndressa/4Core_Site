@@ -14,7 +14,7 @@ export const company = {
   description: 
     'Consultoria técnica especializada em controle de ponto, acesso e conformidade trabalhista. Entregamos relógio de ponto + software com implementação correta, integração limpa e suporte que realmente resolve.',
   email: 'contato@4core.site',
-  phone: '+55 41 98847-6431', // Suporte técnico
+  phone: '+55 41 98847-6431', // comercial (o suporte é o de src/lib/constants/contacts.ts)
   whatsapp: getCommercialNumber(), // Números comerciais alternados
   address: {
     city: 'Curitiba',
@@ -25,10 +25,17 @@ export const company = {
     linkedin: 'https://www.linkedin.com/company/4core-consultoria',
     instagram: 'https://www.instagram.com/4coreconsultoria/',
   },
+  // sócias e área de cada uma (informado pela Andressa em 11/12/2026)
   founders: [
-    'Camila',
-    'Danielle',
     'Larissa',
-    'Thayane'
+    'Danielle',
+    'Thayane',
+    'Andressa'
+  ],
+  team: [
+    { nome: 'Larissa', area: 'Comercial' },
+    { nome: 'Danielle', area: 'Comercial' },
+    { nome: 'Thayane', area: 'Suporte' },
+    { nome: 'Andressa', area: 'TI' },
   ]
 } as const

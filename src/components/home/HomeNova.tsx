@@ -15,9 +15,9 @@ import { BotaoBrilho } from './BotaoBrilho'
 // A primeira tela vende sozinha: o que é, para quem, onde, o botão de WhatsApp, quem responde
 // e o painel que mostra o trabalho acontecendo.
 
-const largura = 'mx-auto w-full max-w-6xl px-5 sm:px-8'
+export const largura = 'mx-auto w-full max-w-6xl px-5 sm:px-8'
 
-const MENSAGEM_ORCAMENTO =
+export const MENSAGEM_ORCAMENTO =
   'Olá! Quero um orçamento de controle de ponto. Na minha empresa são ___ pessoas batendo ponto.'
 
 export function WhatsAppIcone({ className = 'size-5' }: { className?: string }) {
@@ -37,14 +37,16 @@ export function BotaoOrcamento({
   origem,
   fundo = 'escuro',
   className = '',
+  mensagem = MENSAGEM_ORCAMENTO,
 }: {
   origem: string
+  mensagem?: string
   fundo?: 'escuro' | 'claro'
   className?: string
 }) {
   return (
     <BotaoBrilho
-      href={getWhatsAppUrl(MENSAGEM_ORCAMENTO)}
+      href={getWhatsAppUrl(mensagem)}
       novaAba
       origem={origem}
       tamanho="grande"
@@ -67,11 +69,11 @@ export function BotaoOrcamento({
 }
 
 /** Fotos redondas de quem responde, para a pessoa saber que fala com gente. */
-function QuemResponde({ claro = false }: { claro?: boolean }) {
+export function QuemResponde({ claro = false }: { claro?: boolean }) {
   return (
     <div className="flex items-center gap-3">
       <div className="flex -space-x-2.5">
-        {['larissa', 'thay'].map((nome) => (
+        {['larissa', 'danielle'].map((nome) => (
           <Image
             key={nome}
             src={`/images/equipe/${nome}-avatar.webp`}
@@ -85,7 +87,7 @@ function QuemResponde({ claro = false }: { claro?: boolean }) {
       </div>
       <p className={`text-sm leading-snug ${claro ? 'text-text-secondary' : 'text-white/70'}`}>
         Quem responde é a <strong className={claro ? 'text-brand-deep' : 'text-white'}>Larissa</strong> ou a{' '}
-        <strong className={claro ? 'text-brand-deep' : 'text-white'}>Thay</strong>, sócias da 4Core.
+        <strong className={claro ? 'text-brand-deep' : 'text-white'}>Danielle</strong>, sócias do comercial.
       </p>
     </div>
   )
@@ -182,10 +184,10 @@ const passos = [
   },
 ]
 
-function ComoFunciona() {
+export function ComoFunciona({ fundo = 'cinza' }: { fundo?: 'cinza' | 'branco' }) {
   const lista = useRef<HTMLOListElement>(null)
   return (
-    <section id="como-funciona" className="bg-surface-gray py-16 md:py-24">
+    <section id="como-funciona" className={`${fundo === 'cinza' ? 'bg-surface-gray' : 'bg-white'} py-16 md:py-24`}>
       <div className={`${largura} grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16`}>
         <Reveal>
           <p className="text-xs font-semibold tracking-[0.18em] text-brand-vibrant uppercase">Como funciona</p>
@@ -204,7 +206,7 @@ function ComoFunciona() {
             return (
               <li key={passo.titulo}>
                 <Reveal atraso={i * 0.08} className="relative flex gap-5">
-                  <span className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full bg-brand-vibrant text-white shadow-[0_0_0_6px_var(--color-surface-gray)]">
+                  <span className={`relative z-10 grid size-10 shrink-0 place-items-center rounded-full bg-brand-vibrant text-white ${fundo === 'cinza' ? 'shadow-[0_0_0_6px_var(--color-surface-gray)]' : 'shadow-[0_0_0_6px_white]'}`}>
                     <Icone className="size-5" aria-hidden />
                   </span>
                   <div className="pt-1">
@@ -224,7 +226,7 @@ function ComoFunciona() {
 
 // ---------------------------------------------------------------- 5. soluções
 
-const solucoes = [
+export const solucoes = [
   {
     nome: 'Relógio de ponto',
     texto: 'Facial, digital, cartão ou QR Code. Certificado para a Portaria 671.',
@@ -326,7 +328,7 @@ const comparacao = [
   { tema: 'Fechamento do ponto', sem: 'Conferência linha por linha na planilha', com: 'Espelho conferido antes de ir para a folha' },
   { tema: 'Arquivos da Portaria 671', sem: 'Ninguém sabe onde estão', com: 'Gerados e guardados todo mês' },
   { tema: 'Folha de pagamento', sem: 'Horas digitadas de novo', com: 'Ligada ao seu sistema de folha' },
-  { tema: 'Quando dá problema', sem: 'Fila de atendimento por e-mail', com: 'WhatsApp direto com quem instalou' },
+  { tema: 'Quando dá problema', sem: 'Fila de atendimento por e-mail', com: 'WhatsApp direto com o suporte da 4Core' },
 ]
 
 function AntesDepois() {
@@ -427,10 +429,10 @@ function QuemAtende() {
         <Reveal atraso={0.1}>
           <p className="text-xs font-semibold tracking-[0.18em] text-brand-vibrant uppercase">Quem atende</p>
           <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-brand-deep md:text-5xl">
-            Quem instala é quem atende depois.
+            Quatro sócias, cada uma cuidando de uma parte.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-text-secondary md:text-lg">
-            A 4Core é uma empresa de Curitiba, tocada pelas próprias sócias. Você não cai numa central: fala com quem
+            A 4Core é uma empresa de Curitiba tocada pelas sócias: comercial, suporte e TI. Você não cai numa central: fala com quem
             conhece o seu relógio, a sua equipe e o jeito que a sua empresa fecha o ponto.
           </p>
           <div className="mt-6">
@@ -516,16 +518,22 @@ function Duvidas() {
 
 // ---------------------------------------------------------------- 9. chamada final
 
-function ChamadaFinal() {
+export function ChamadaFinal({
+  titulo = 'Conta quantas pessoas batem ponto. A gente responde com o orçamento.',
+  mensagem = MENSAGEM_ORCAMENTO,
+}: {
+  titulo?: string
+  mensagem?: string
+}) {
   return (
     <section id="chamada-final" className="nebula-stage py-20 text-white md:py-28">
       <div className={`${largura} max-w-3xl text-center`}>
         <h2 className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-5xl">
-          <PalavrasSobem>Conta quantas pessoas batem ponto. A gente responde com o orçamento.</PalavrasSobem>
+          <PalavrasSobem>{titulo}</PalavrasSobem>
         </h2>
         <p className="mt-4 text-base text-white/70 md:text-lg">Atendimento em Curitiba e região metropolitana.</p>
         <div className="mt-8 flex flex-col items-center gap-5">
-          <BotaoOrcamento origem="chamada_final" className="w-full sm:w-auto" />
+          <BotaoOrcamento origem="chamada_final" mensagem={mensagem} className="w-full sm:w-auto" />
           <QuemResponde />
         </div>
       </div>

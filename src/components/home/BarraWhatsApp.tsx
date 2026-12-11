@@ -9,7 +9,11 @@ import { Mascote } from '@/components/ui/Mascote'
 
 // No celular, depois que a primeira tela sai de vista, o botão de orçamento fica preso no rodapé
 // (como o dock da SoaresLab). Some de novo quando a chamada final aparece, para não repetir botão.
-export function BarraWhatsApp() {
+export function BarraWhatsApp({
+  mensagem = 'Olá! Quero um orçamento de controle de ponto. Na minha empresa são ___ pessoas batendo ponto.',
+}: {
+  mensagem?: string
+} = {}) {
   const [visivel, setVisivel] = useState(false)
   const reduzir = useReducedMotion()
 
@@ -52,20 +56,20 @@ export function BarraWhatsApp() {
             </span>
           </button>
           <a
-            href={getWhatsAppUrl('Olá! Quero um orçamento de controle de ponto. Na minha empresa são ___ pessoas batendo ponto.')}
+            href={getWhatsAppUrl(mensagem)}
             target="_blank"
             rel="noopener noreferrer"
             data-whatsapp-source="barra_fixa_celular"
             className="flex min-h-16 min-w-0 flex-1 items-center gap-3 rounded-2xl bg-brand-deep/95 py-2 pr-2 pl-2.5 text-white shadow-[0_18px_50px_-10px_rgba(15,0,34,0.6)] ring-1 ring-white/10 backdrop-blur-md"
           >
             <span className="flex shrink-0 -space-x-2">
-              {['larissa', 'thay'].map((n) => (
+              {['larissa', 'danielle'].map((n) => (
                 <Image key={n} src={`/images/equipe/${n}-avatar.webp`} alt="" width={36} height={36} className="size-9 rounded-full object-cover ring-2 ring-brand-deep" />
               ))}
             </span>
             <span className="min-w-0 flex-1 leading-tight">
               <span className="block text-sm font-semibold">Pedir orçamento</span>
-              <span className="block truncate text-xs text-white/60">Resposta da Larissa ou da Thay</span>
+              <span className="block truncate text-xs text-white/60">Resposta da Larissa ou da Danielle</span>
             </span>
             <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-brand-vibrant">
               <WhatsAppIcone className="size-6" />

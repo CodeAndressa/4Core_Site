@@ -18,6 +18,10 @@ export function AppShell({ children }: AppShellProps) {
   const pathname = usePathname()
   const isAdminRoute = pathname?.startsWith('/admin')
   const isHomeRoute = pathname === '/'
+  // páginas com a barra fixa de WhatsApp no celular (home e páginas de cada solução)
+  // no contato os canais já estão na própria página
+  const temBarraNoCelular =
+    isHomeRoute || pathname === '/sobre' || pathname === '/contato' || /^\/solucoes(\/|$)/.test(pathname ?? '')
   const [chatbotOpen, setChatbotOpen] = useState(false)
   const [hasMounted, setHasMounted] = useState(false)
 
@@ -67,7 +71,7 @@ export function AppShell({ children }: AppShellProps) {
       <main className={cn('flex-1', isHomeRoute ? 'pt-0' : 'pt-[86px]')}>{children}</main>
       <Footer />
       {/* na home do celular quem faz esse papel é a BarraWhatsApp, para não ter dois botões flutuando */}
-      <div className={isHomeRoute ? 'hidden lg:block' : undefined}>
+      <div className={temBarraNoCelular ? 'hidden lg:block' : undefined}>
         <FloatingContactMenu
           onOpenChatbot={() => setChatbotOpen(true)}
         />

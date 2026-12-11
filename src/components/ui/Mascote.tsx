@@ -142,7 +142,7 @@ export function Mascote({
                   cy={34}
                   r={2.6}
                   fill="#0F0022"
-                  animate={{ cx: cx + pupila.x, cy: 34 + pupila.y }}
+                  animate={{ x: pupila.x, y: pupila.y }}
                   transition={{ type: 'spring', stiffness: 300, damping: 22 }}
                 />
               )}

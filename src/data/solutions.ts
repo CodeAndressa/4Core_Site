@@ -43,7 +43,7 @@ export const solutions: Solution[] = [
     tagline: 'Gestão de jornada 100% em nuvem, de qualquer lugar.',
     description: 'Plataforma de tratamento de ponto em nuvem que centraliza marcações de todos os coletores (relógio, app, tablet), automatiza cálculos de horas extras, banco de horas, DSR e adicional noturno, e simplifica o fechamento de folha com integração nativa aos principais ERPs do mercado.',
     image: '/images/products/software-web.png',
-    problem: 'Fechamento manual de folha com planilhas gera erros de cálculo, retrabalho e inconsistências que resultam em pagamentos indevidos e vulnerabilidade em auditorias trabalhistas. Dados não integrados aumentam em até 300% o risco de erros.',
+    problem: 'Fechamento manual de folha com planilhas gera erros de cálculo, retrabalho e inconsistências que resultam em pagamentos indevidos e vulnerabilidade em auditorias trabalhistas.',
     solution: 'Sistema centralizado em nuvem que sincroniza dados de diversos coletores (hardware ou app) e gera relatórios automáticos de espelho de ponto, cálculos completos e arquivos de exportação para qualquer ERP.',
     forWho: [
       'Departamento Pessoal e equipes de RH',
@@ -62,7 +62,7 @@ export const solutions: Solution[] = [
       'Automatiza o fechamento de folha de ponto',
       'Centraliza dados de múltiplos coletores em uma única plataforma',
       'Gera arquivos AFDT/ACJEF válidos para fiscalização',
-      'Reduz em até 80% o tempo gasto no fechamento da folha',
+      'Menos tempo gasto no fechamento da folha',
       'Alertas automáticos de inconsistências e faltas',
     ],
     benefits: [
@@ -91,7 +91,7 @@ export const solutions: Solution[] = [
     name: 'Relógio de Ponto Eletrônico',
     tagline: 'Registro seguro e em conformidade com a Portaria 671.',
     description: 'Linha completa de relógios de ponto eletrônicos (REP-P e REP-C) com tecnologias de identificação que vão do reconhecimento facial com IA à biometria digital, cartão RFID e QR Code. Todos certificados e em conformidade total com a Portaria 671 do MTP.',
-    image: '/images/topdata-facial-hero.png',
+    image: '/images/products/facial-reader.png',
     problem: 'Registro de ponto manual ou com cartão está sujeito a fraudes (ponto "de colega"), filas na entrada, riscos de contaminação por contato e contestação judicial por falta de evidência biométrica.',
     solution: 'Implementação de relógio de ponto certificado com tecnologia de identificação adequada ao perfil de cada empresa, garantindo conformidade regulatória e eliminação de fraudes.',
     forWho: [
@@ -133,7 +133,7 @@ export const solutions: Solution[] = [
         slug: 'facial',
         name: 'Reconhecimento Facial',
         shortDescription: 'Identificação por reconhecimento facial com IA e detecção de rosto vivo. Sem contato, higiênico e ultrarrápido.',
-        image: '/images/topdata-facial-hero.png',
+        image: '/images/products/facial-reader.png',
         highlights: [
           'IA com Deep Learning para reconhecimento preciso',
           'Detecção de rosto vivo (impede fraudes com fotos)',
@@ -179,7 +179,7 @@ export const solutions: Solution[] = [
       },
     ],
     applications: ['Indústrias', 'Escritórios corporativos', 'Varejo', 'Hospitais e clínicas', 'Escolas e universidades'],
-    risk: 'Sem relógio de ponto certificado, sua empresa está exposta a multas de até R$ 6 mil por funcionário e processos trabalhistas. Registros manuais são facilmente contestados na justiça.',
+    risk: 'Sem relógio de ponto certificado, sua empresa está exposta a multas e processos trabalhistas. Registros manuais são facilmente contestados na justiça.',
   },
 
   // ━━━ CATRACAS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
