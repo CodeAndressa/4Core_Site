@@ -59,9 +59,12 @@ export function AppShell({ children }: AppShellProps) {
       <Header />
       <main className={cn('flex-1', isHomeRoute ? 'pt-0' : 'pt-[86px]')}>{children}</main>
       <Footer />
-      <FloatingContactMenu 
-        onOpenChatbot={() => setChatbotOpen(true)} 
-      />
+      {/* na home do celular quem faz esse papel é a BarraWhatsApp, para não ter dois botões flutuando */}
+      <div className={isHomeRoute ? 'hidden lg:block' : undefined}>
+        <FloatingContactMenu
+          onOpenChatbot={() => setChatbotOpen(true)}
+        />
+      </div>
       <Chatbot 
         isOpen={chatbotOpen} 
         onClose={() => {
