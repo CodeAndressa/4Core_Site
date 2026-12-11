@@ -158,7 +158,7 @@ export function IlhaFechamento() {
   return (
     <div className="relative">
       {/* foto do equipamento, só em tela grande */}
-      <div aria-hidden className="pointer-events-none absolute -top-20 -right-12 hidden w-[40%] lg:block xl:-right-20">
+      <div aria-hidden className="pointer-events-none absolute top-0 right-0 hidden w-[min(34%,30vh)] lg:block">
         <Image
           src="/images/products/facial-reader.png"
           alt=""
@@ -182,7 +182,7 @@ export function IlhaFechamento() {
       />
 
       {/* altura reservada: a ilha cresce dentro dela e não empurra a página */}
-      <div className="relative flex min-h-[372px] items-start justify-center lg:mt-24 lg:max-w-[440px] lg:justify-start">
+      <div className="relative flex min-h-[372px] items-start justify-center lg:mt-[8vh] lg:max-w-[440px] lg:justify-start">
         <motion.div
           layout
           transition={mola}

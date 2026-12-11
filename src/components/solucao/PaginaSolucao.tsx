@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { AlertTriangle, ArrowRight, Check, ChevronRight } from 'lucide-react'
+import { ArrowRight, Check, ChevronRight } from 'lucide-react'
 import type { Solution, SolutionVariant } from '@/data/solutions'
 import { FaixaRolagem, PalavrasSobem, Reveal, TextoQueAcende } from '@/components/home/movimento'
 import { BotaoOrcamento, ChamadaFinal, ComoFunciona, QuemResponde, largura } from '@/components/home/HomeNova'
@@ -37,7 +37,7 @@ function Topo({ solucao, variante, basePath }: Props) {
 
   return (
     <section id="inicio" className="nebula-stage text-white">
-      <div className={`${largura} grid gap-8 pt-24 pb-14 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14 lg:pt-36 lg:pb-24`}>
+      <div className={`${largura} grid gap-8 pt-24 pb-14 lg:min-h-svh lg:grid-cols-[1.1fr_1fr] lg:content-center lg:items-center lg:gap-14 lg:pt-28 lg:pb-10`}>
         <div>
           <nav aria-label="Você está em" className="flex flex-wrap items-center gap-1 text-xs text-white/60">
             <Link href="/solucoes" className="rounded-full px-2 py-1 hover:bg-white/10 hover:text-white">
@@ -59,7 +59,7 @@ function Topo({ solucao, variante, basePath }: Props) {
 
           {variante && <p className="mt-5 text-sm font-semibold text-white/60">{solucao.name}</p>}
           <h1
-            className={`${variante ? 'mt-1' : 'mt-5'} text-[2.15rem] leading-[1.05] font-bold tracking-[-0.035em] text-balance sm:text-5xl lg:text-[3.4rem]`}
+            className={`${variante ? 'mt-1' : 'mt-5'} text-[2.15rem] leading-[1.05] font-bold tracking-[-0.035em] text-balance sm:text-5xl lg:text-[min(6vh,3.6rem)]`}
           >
             <PalavrasSobem aoCarregar atraso={0.05}>
               {nome}
@@ -67,7 +67,7 @@ function Topo({ solucao, variante, basePath }: Props) {
           </h1>
 
           <p className="mt-4 max-w-xl text-lg leading-snug font-semibold text-purple-300">{frase}</p>
-          <p className="mt-3 line-clamp-4 max-w-xl text-base leading-relaxed text-white/65">{solucao.description}</p>
+          <p className="mt-3 line-clamp-4 max-w-xl text-base leading-relaxed text-white/65 lg:line-clamp-3">{solucao.description}</p>
 
           <div className="mt-6 flex flex-col gap-4">
             <BotaoOrcamento
@@ -106,7 +106,7 @@ function Vitrine({ imagem, nome, specs }: { imagem: string; nome: string; specs:
         transition={{ type: 'spring', stiffness: 120, damping: 18, delay: 0.25 }}
         className="relative overflow-hidden rounded-[28px] bg-white shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]"
       >
-        <div className="relative aspect-[4/3]">
+        <div className="relative aspect-[4/3] lg:aspect-auto lg:h-[min(42vh,420px)]">
           <Image src={imagem} alt={nome} fill priority sizes="(min-width: 1024px) 520px, 92vw" className="object-contain p-6" />
         </div>
       </motion.div>
@@ -141,8 +141,8 @@ function Vitrine({ imagem, nome, specs }: { imagem: string; nome: string; specs:
 
 function Problema({ solucao }: { solucao: Solution }) {
   return (
-    <section className="bg-white py-16 md:py-24">
-      <div className={`${largura} grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16`}>
+    <section className="bg-white py-14 md:py-20">
+      <div className={`${largura} grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16`}>
         <div>
           <p className="text-xs font-semibold tracking-[0.18em] text-brand-vibrant uppercase">O problema</p>
           <TextoQueAcende
@@ -150,22 +150,29 @@ function Problema({ solucao }: { solucao: Solution }) {
             texto={solucao.problem}
           />
         </div>
-        <Reveal>
-          <div className="rounded-[28px] bg-brand-deep p-6 text-white shadow-[0_24px_60px_-24px_rgba(15,0,34,0.7)]">
-            <p className="text-xs font-semibold tracking-[0.18em] text-brand-lilac uppercase">Como a 4Core resolve</p>
-            <p className="mt-3 text-base leading-relaxed text-white/85">{solucao.solution}</p>
-          </div>
-        </Reveal>
+        {/* antes e depois: o que acontece se nada mudar, e o que a 4Core faz */}
+        <div className="grid gap-3">
+          <Reveal className="rounded-[28px] border border-black/[0.06] bg-surface-gray p-6">
+            <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-text-muted uppercase">
+              <span className="size-2 rounded-full bg-rose-400" aria-hidden /> Se ficar como está
+            </p>
+            <p className="mt-2.5 text-base leading-relaxed text-text-secondary">{solucao.risk}</p>
+          </Reveal>
+          <Reveal atraso={0.08} className="rounded-[28px] bg-brand-deep p-6 text-white shadow-[0_24px_60px_-24px_rgba(15,0,34,0.7)]">
+            <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-brand-lilac uppercase">
+              <span className="size-2 rounded-full bg-emerald-400" aria-hidden /> Com a 4Core
+            </p>
+            <p className="mt-2.5 text-base leading-relaxed text-white/85">{solucao.solution}</p>
+          </Reveal>
+        </div>
       </div>
     </section>
   )
 }
 
-// ---------------------------------------------------------------- destaques da variante
-
 function Destaques({ variante }: { variante: SolutionVariant }) {
   return (
-    <section className="bg-surface-gray py-16 md:py-24">
+    <section className="bg-surface-gray py-14 md:py-20">
       <div className={largura}>
         <p className="text-xs font-semibold tracking-[0.18em] text-brand-vibrant uppercase">Por que este modelo</p>
         <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-brand-deep md:text-5xl">{variante.name}</h2>
@@ -204,7 +211,7 @@ function Modelos({
   const lista = variantes.filter((v) => v.slug !== atual)
   if (lista.length === 0) return null
   return (
-    <section className="bg-white py-16 md:py-24">
+    <section className="bg-white py-14 md:py-20">
       <div className={largura}>
         <p className="text-xs font-semibold tracking-[0.18em] text-brand-vibrant uppercase">{atual ? 'Outros modelos' : 'Modelos'}</p>
         <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-brand-deep md:text-5xl">{titulo}</h2>
@@ -326,28 +333,6 @@ function NaPratica({ solucao }: { solucao: Solution }) {
 
 // ---------------------------------------------------------------- risco
 
-function Risco({ texto }: { texto: string }) {
-  return (
-    <section className="bg-white pt-16 md:pt-24">
-      <div className={largura}>
-        <Reveal>
-          <div className="flex gap-4 rounded-[28px] border border-amber-200 bg-amber-50 p-5 md:p-7">
-            <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-amber-400/20 text-amber-700">
-              <AlertTriangle className="size-5" aria-hidden />
-            </span>
-            <div>
-              <p className="text-xs font-semibold tracking-[0.16em] text-amber-800 uppercase">Se ficar como está</p>
-              <p className="mt-1.5 text-base leading-relaxed text-amber-950">{texto}</p>
-            </div>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  )
-}
-
-// ---------------------------------------------------------------- página
-
 export function PaginaSolucao({ solucao, variante, basePath, tituloModelos }: Props) {
   const base = basePath ?? `/solucoes/${solucao.slug}`
   const produto = variante ? `${solucao.name} (${variante.name})` : solucao.name
@@ -370,7 +355,6 @@ export function PaginaSolucao({ solucao, variante, basePath, tituloModelos }: Pr
         />
       )}
       <NaPratica solucao={solucao} />
-      <Risco texto={solucao.risk} />
       {/* os passos falam de relógio e folha: só nas páginas de controle de jornada */}
       {solucao.category === 'controle-de-jornada' && <ComoFunciona fundo="branco" />}
       <ChamadaFinal

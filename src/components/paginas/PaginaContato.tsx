@@ -27,9 +27,9 @@ export function PaginaContato() {
   return (
     <>
       <section id="inicio" className="nebula-stage text-white">
-        <div className={`${largura} pt-28 pb-16 lg:pt-40 lg:pb-24`}>
+        <div className={`${largura} pt-28 pb-16 lg:pt-36 lg:pb-16`}>
           <p className="text-xs font-semibold tracking-[0.18em] text-brand-lilac uppercase">Contato</p>
-          <h1 className="mt-4 max-w-3xl text-[2.15rem] leading-[1.05] font-bold tracking-[-0.035em] text-balance sm:text-5xl lg:text-[3.4rem]">
+          <h1 className="mt-4 max-w-3xl text-[2.15rem] leading-[1.05] font-bold tracking-[-0.035em] text-balance sm:text-5xl lg:text-[min(6.6vh,4.4rem)]">
             <PalavrasSobem aoCarregar atraso={0.05}>
               Fale direto com <span className="text-purple-300">quem resolve.</span>
             </PalavrasSobem>

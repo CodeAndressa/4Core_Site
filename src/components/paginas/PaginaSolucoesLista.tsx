@@ -7,7 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { solutions, type Solution } from '@/data/solutions'
 import { PalavrasSobem } from '@/components/home/movimento'
-import { ChamadaFinal, QuemResponde, largura } from '@/components/home/HomeNova'
+import { BotaoOrcamento, ChamadaFinal, QuemResponde, largura } from '@/components/home/HomeNova'
 import { BarraWhatsApp } from '@/components/home/BarraWhatsApp'
 
 // Lista de soluções: filtro em pílulas (a branca desliza até a escolhida) e cartões que
@@ -28,9 +28,11 @@ export function PaginaSolucoesLista() {
   return (
     <>
       <section id="inicio" className="nebula-stage text-white">
-        <div className={`${largura} pt-28 pb-14 lg:pt-40 lg:pb-20`}>
+        {/* topo compacto: aqui a pessoa veio ver produto, então os cartões já aparecem na primeira tela */}
+        <div className={`${largura} grid gap-6 pt-28 pb-10 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-16 lg:pt-32 lg:pb-12`}>
+          <div>
           <p className="text-xs font-semibold tracking-[0.18em] text-brand-lilac uppercase">Soluções</p>
-          <h1 className="mt-4 max-w-4xl text-[2.15rem] leading-[1.05] font-bold tracking-[-0.035em] text-balance sm:text-5xl lg:text-[3.6rem]">
+          <h1 className="mt-4 max-w-4xl text-[2.15rem] leading-[1.05] font-bold tracking-[-0.035em] text-balance sm:text-5xl lg:text-[min(5.6vh,3.6rem)]">
             <PalavrasSobem aoCarregar atraso={0.05}>
               Ponto, acesso e ronda, <span className="text-purple-300">instalados e configurados.</span>
             </PalavrasSobem>
@@ -38,13 +40,15 @@ export function PaginaSolucoesLista() {
           <p className="mt-4 max-w-2xl text-base text-white/70 sm:text-lg">
             A 4Core fornece o equipamento e o sistema, instala, configura e continua atendendo depois.
           </p>
-          <div className="mt-6">
+          </div>
+          <div className="flex flex-col gap-4 lg:items-end">
+            <BotaoOrcamento origem="solucoes_topo" className="w-full sm:w-auto sm:self-start lg:self-end" />
             <QuemResponde />
           </div>
         </div>
       </section>
 
-      <section className="bg-white py-12 md:py-20">
+      <section className="bg-white pt-8 pb-14 md:pt-10 md:pb-20">
         <div className={largura}>
           <div role="tablist" aria-label="Filtrar soluções" className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
             {filtros.map((f) => {

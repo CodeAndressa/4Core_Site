@@ -99,14 +99,14 @@ export function QuemResponde({ claro = false }: { claro?: boolean }) {
 function PrimeiraTela() {
   return (
     <section id="inicio" className="nebula-stage text-white">
-      <div className={`${largura} grid gap-8 pt-24 pb-14 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14 lg:pt-36 lg:pb-24`}>
+      <div className={`${largura} grid gap-8 pt-24 pb-14 lg:min-h-svh lg:grid-cols-[1.15fr_1fr] lg:content-center lg:items-center lg:gap-14 lg:pt-28 lg:pb-10`}>
         {/* min-w-0: sem isso a fila de atalhos alarga a coluna e corta o texto no celular */}
         <div className="min-w-0">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-brand-lilac">
             <MapPin className="size-3.5" aria-hidden /> Curitiba e região · Portaria 671
           </p>
 
-          <h1 className="mt-4 text-[2.15rem] leading-[1.05] font-bold tracking-[-0.035em] text-balance sm:text-5xl lg:text-[3.6rem] xl:text-[4.4rem] 2xl:text-[5rem]">
+          <h1 className="mt-4 text-[2.15rem] leading-[1.05] font-bold tracking-[-0.035em] text-balance sm:text-5xl lg:text-[min(6.6vh,4.4rem)]">
             <PalavrasSobem aoCarregar atraso={0.05}>
               Relógio de ponto instalado, configurado e{' '}
               {/* cor sólida: degradê com bg-clip não pega nas palavras animadas uma a uma */}
@@ -125,7 +125,7 @@ function PrimeiraTela() {
           </div>
 
           {/* atalhos: quem já sabe o que quer vai direto, sem rolar a página */}
-          <nav aria-label="Ir direto para" className="mt-8">
+          <nav aria-label="Ir direto para" className="mt-8 lg:mt-[3vh]">
             <p className="text-xs font-medium text-white/50">Ou vá direto para</p>
             <ul className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
               {solucoes.map((s) => (
