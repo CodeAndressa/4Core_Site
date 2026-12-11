@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { MessageCircle, X, HelpCircle, Bot, User } from 'lucide-react'
+import { MessageCircle, X, HelpCircle, User } from 'lucide-react'
+import { Mascote } from '@/components/ui/Mascote'
 import { CONTACTS } from '@/lib/constants/contacts'
 
 interface FloatingContactMenuProps {
@@ -36,7 +37,7 @@ export function FloatingContactMenu({ onOpenChatbot }: FloatingContactMenuProps)
       },
       label: 'Assistente 4Core',
       description: 'Dúvidas rápidas (IA)',
-      icon: <Bot className="w-5 h-5" />,
+      icon: <Mascote tamanho={26} seguirPonteiro={false} />,
       color: '#4F46E5'
     }
   ]

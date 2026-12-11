@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { ConversationState } from '@/lib/services/chatbotService'
 import { Solution } from '@/lib/knowledgeBase'
 import { openWhatsApp } from '@/lib/tracking/whatsapp'
+import { Mascote, type Humor } from './Mascote'
 
 interface Message {
   role: 'user' | 'assistant'
@@ -62,6 +63,27 @@ export function Chatbot({
   const [loading, setLoading] = useState(false)
   const [conversationState, setConversationState] = useState<ConversationState | null>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
+
+  // cara do mascote: pensa enquanto responde e comemora quando a resposta chega
+  const [comemorando, setComemorando] = useState(false)
+  const estavaCarregando = useRef(false)
+  useEffect(() => {
+    if (estavaCarregando.current && !loading) {
+      setComemorando(true)
+      const t = setTimeout(() => setComemorando(false), 1600)
+      estavaCarregando.current = loading
+      return () => clearTimeout(t)
+    }
+    estavaCarregando.current = loading
+  }, [loading])
+  const humor: Humor = loading ? 'pensando' : comemorando ? 'feliz' : 'normal'
+
+  // brilho holográfico do cabeçalho segue o ponteiro
+  const moverBrilho = (e: React.PointerEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect()
+    e.currentTarget.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`)
+    e.currentTarget.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`)
+  }
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -174,26 +196,44 @@ export function Chatbot({
   }
 
   return (
-    <div className="fixed bottom-24 sm:bottom-4 left-4 right-4 sm:right-auto sm:w-96 h-[75vh] sm:h-[600px] bg-white rounded-2xl shadow-2xl flex flex-col z-[998] border border-gray-200 pointer-events-auto">
-      <div className="bg-gradient-to-r from-purple-600 to-blue-600 text-white p-4 rounded-t-2xl flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center p-1.5">
-            <Image src="/favicon.ico" alt="4Core" width={28} height={28} className="w-full h-full object-contain" />
+    <div
+      role="dialog"
+      aria-label="Assistente 4Core"
+      className="holo-borda fixed bottom-24 sm:bottom-4 left-4 right-4 sm:right-auto sm:w-96 h-[75vh] sm:h-[600px] rounded-[22px] p-[1.5px] shadow-[0_30px_80px_-20px_rgba(15,0,34,0.6)] z-[998] pointer-events-auto"
+    >
+    <div className="flex size-full flex-col overflow-hidden rounded-[20.5px] bg-white">
+      <div
+        onPointerMove={moverBrilho}
+        className="relative overflow-hidden bg-[#0F0022] text-white p-4 flex items-center justify-between"
+      >
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 mix-blend-screen"
+          style={{
+            background:
+              'radial-gradient(circle at var(--mx, 25%) var(--my, 30%), rgba(244,114,182,0.45), rgba(34,211,238,0.28) 22%, rgba(110,231,183,0.12) 38%, transparent 60%)',
+          }}
+        />
+        <div className="relative flex items-center gap-3">
+          <div className="grid size-12 place-items-center rounded-2xl bg-white/[0.06] ring-1 ring-white/10">
+            <Mascote humor={humor} tamanho={40} />
           </div>
           <div>
-            <h3 className="font-bold">4Core</h3>
-            <p className="text-xs text-purple-100 flex items-center gap-1">
-              <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-              Atendimento inteligente
+            <h3 className="font-bold">Assistente 4Core</h3>
+            <p className="text-xs text-white/60 flex items-center gap-1.5">
+              <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+              {loading ? 'Pensando na resposta' : 'Tira suas dúvidas na hora'}
             </p>
           </div>
         </div>
         <button
           onClick={() => setIsOpen(false)}
-          className="text-white hover:bg-white/20 rounded-full w-8 h-8 flex items-center justify-center transition"
+          className="relative text-white/80 hover:bg-white/15 rounded-full w-9 h-9 flex items-center justify-center transition"
           aria-label="Fechar chatbot"
         >
-          x
+          <svg viewBox="0 0 16 16" className="size-4" aria-hidden>
+            <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          </svg>
         </button>
       </div>
 
@@ -206,7 +246,7 @@ export function Chatbot({
               <div
                 className={`max-w-[80%] rounded-2xl px-4 py-2 ${
                   message.role === 'user'
-                    ? 'bg-purple-600 text-white'
+                    ? 'bg-brand-vibrant text-white'
                     : 'bg-white text-gray-800 border border-gray-200'
                 }`}
               >
@@ -363,6 +403,7 @@ export function Chatbot({
           Tecnologia Groq AI
         </p>
       </div>
+    </div>
     </div>
   )
 }

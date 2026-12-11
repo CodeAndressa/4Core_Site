@@ -336,3 +336,24 @@
   }
 }
 
+
+/* borda holográfica que gira (chat). Ideia de cartões holográficos com borda arco-íris. */
+@property --holo-angulo {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.holo-borda {
+  background: conic-gradient(from var(--holo-angulo), #7B00FF, #22D3EE, #6EE7B7, #FDE68A, #F472B6, #C084FC, #7B00FF);
+  animation: holo-gira 6s linear infinite;
+}
+@keyframes holo-gira {
+  to {
+    --holo-angulo: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holo-borda {
+    animation: none;
+  }
+}

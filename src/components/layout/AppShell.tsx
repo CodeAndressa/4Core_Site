@@ -50,6 +50,13 @@ export function AppShell({ children }: AppShellProps) {
     return () => clearTimeout(timer)
   }, [isAdminRoute, isHomeRoute])
 
+  // a barra fixa do celular abre o chat por evento, sem depender deste estado
+  useEffect(() => {
+    const abrir = () => setChatbotOpen(true)
+    window.addEventListener('abrir-chat-4core', abrir)
+    return () => window.removeEventListener('abrir-chat-4core', abrir)
+  }, [])
+
   if (isAdminRoute) {
     return <main className="min-h-screen">{children}</main>
   }

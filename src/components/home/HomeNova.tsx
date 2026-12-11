@@ -7,7 +7,8 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, ChevronDown, MapPin, ShieldCheck, Wrench } from 'lucide-react'
 import { getWhatsAppUrl } from '@/lib/constants'
 import { FaixaRolagem, LinhaQueDesenha, PalavrasSobem, Reveal, TextoQueAcende } from './movimento'
-import { PainelFechamento } from './PainelFechamento'
+import { IlhaFechamento } from './IlhaFechamento'
+import { EquipePendurada } from './EquipePendurada'
 import { BotaoBrilho } from './BotaoBrilho'
 
 // Home pensada primeiro para o celular (55% das visitas desde abril/2026, tabela events do Supabase).
@@ -120,7 +121,7 @@ function PrimeiraTela() {
           </div>
         </div>
 
-        <PainelFechamento />
+        <IlhaFechamento />
       </div>
     </section>
   )
@@ -368,17 +369,38 @@ function AntesDepois() {
         </div>
 
         <ul className="mt-6 divide-y divide-white/10 rounded-3xl border border-white/10 bg-white/[0.04]">
-          {comparacao.map((linha) => (
+          {comparacao.map((linha, i) => (
             <li key={linha.tema} className="px-5 py-4">
               <p className="text-xs font-medium text-white/50">{linha.tema}</p>
               <div className="relative mt-1 min-h-6 overflow-hidden">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.p
                     key={com4core ? 'com' : 'sem'}
-                    initial={reduzir ? false : { y: com4core ? 18 : -18, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={reduzir ? undefined : { y: com4core ? -18 : 18, opacity: 0 }}
-                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    // onda de distorção: o texto chega desfocado, com franja de cor (vermelho e ciano
+                    // deslocados) que se fecha, linha por linha, como uma onda descendo a lista
+                    initial={
+                      reduzir
+                        ? false
+                        : {
+                            y: com4core ? 14 : -14,
+                            opacity: 0,
+                            filter: 'blur(8px)',
+                            textShadow: '-6px 0 rgba(255,60,120,0.9), 6px 0 rgba(34,211,238,0.9)',
+                          }
+                    }
+                    animate={{ y: 0, opacity: 1, filter: 'blur(0px)', textShadow: '0px 0 rgba(255,60,120,0), 0px 0 rgba(34,211,238,0)' }}
+                    exit={
+                      reduzir
+                        ? undefined
+                        : {
+                            y: com4core ? -14 : 14,
+                            opacity: 0,
+                            filter: 'blur(8px)',
+                            textShadow: '6px 0 rgba(255,60,120,0.9), -6px 0 rgba(34,211,238,0.9)',
+                            transition: { duration: 0.22, delay: i * 0.05 },
+                          }
+                    }
+                    transition={{ duration: 0.55, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
                     className={`text-base font-semibold ${com4core ? 'text-white' : 'text-white/60 line-through decoration-white/30'}`}
                   >
                     {com4core ? linha.com : linha.sem}
@@ -399,21 +421,8 @@ function QuemAtende() {
   return (
     <section id="quem-atende" className="bg-white py-16 md:py-24">
       <div className={`${largura} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
-        <Reveal className="grid grid-cols-2 gap-3">
-          <Image
-            src="/images/equipe/larissa-tv.webp"
-            alt="Larissa, sócia da 4Core, no escritório"
-            width={600}
-            height={800}
-            className="aspect-[3/4] w-full rounded-3xl object-cover"
-          />
-          <Image
-            src="/images/equipe/thay-tv.webp"
-            alt="Thay, sócia da 4Core, no escritório"
-            width={600}
-            height={800}
-            className="mt-10 aspect-[3/4] w-full rounded-3xl object-cover"
-          />
+        <Reveal>
+          <EquipePendurada />
         </Reveal>
         <Reveal atraso={0.1}>
           <p className="text-xs font-semibold tracking-[0.18em] text-brand-vibrant uppercase">Quem atende</p>

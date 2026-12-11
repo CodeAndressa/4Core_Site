@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { getWhatsAppUrl } from '@/lib/constants'
 import { WhatsAppIcone } from './HomeNova'
+import { Mascote } from '@/components/ui/Mascote'
 
 // No celular, depois que a primeira tela sai de vista, o botão de orçamento fica preso no rodapé
 // (como o dock da SoaresLab). Some de novo quando a chamada final aparece, para não repetir botão.
@@ -38,14 +39,24 @@ export function BarraWhatsApp() {
           animate={{ y: 0, opacity: 1 }}
           exit={reduzir ? undefined : { y: 90, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-          className="fixed inset-x-3 bottom-3 z-40 pb-[env(safe-area-inset-bottom)] lg:hidden"
+          className="fixed inset-x-3 bottom-3 z-40 flex gap-2 pb-[env(safe-area-inset-bottom)] lg:hidden"
         >
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event('abrir-chat-4core'))}
+            aria-label="Tirar dúvida com o assistente da 4Core"
+            className="holo-borda grid size-16 shrink-0 place-items-center rounded-2xl p-[1.5px] shadow-[0_18px_50px_-10px_rgba(15,0,34,0.6)]"
+          >
+            <span className="grid size-full place-items-center rounded-[14.5px] bg-brand-deep">
+              <Mascote tamanho={40} />
+            </span>
+          </button>
           <a
             href={getWhatsAppUrl('Olá! Quero um orçamento de controle de ponto. Na minha empresa são ___ pessoas batendo ponto.')}
             target="_blank"
             rel="noopener noreferrer"
             data-whatsapp-source="barra_fixa_celular"
-            className="flex min-h-16 items-center gap-3 rounded-2xl bg-brand-deep/95 py-2 pr-2 pl-2.5 text-white shadow-[0_18px_50px_-10px_rgba(15,0,34,0.6)] ring-1 ring-white/10 backdrop-blur-md"
+            className="flex min-h-16 min-w-0 flex-1 items-center gap-3 rounded-2xl bg-brand-deep/95 py-2 pr-2 pl-2.5 text-white shadow-[0_18px_50px_-10px_rgba(15,0,34,0.6)] ring-1 ring-white/10 backdrop-blur-md"
           >
             <span className="flex shrink-0 -space-x-2">
               {['larissa', 'thay'].map((n) => (
