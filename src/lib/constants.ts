@@ -25,10 +25,10 @@ export const SITE_URL =
   (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.4core.site').replace(/\/$/, '')
 
 export const EMPLOYEE_RANGES = [
-  { value: '1-50', label: '1 a 50 funcionários' },
-  { value: '51-200', label: '51 a 200 funcionários' },
-  { value: '201-500', label: '201 a 500 funcionários' },
-  { value: '500+', label: 'Mais de 500 funcionários' },
+  { value: '1-10', label: 'Até 10 funcionários' },
+  { value: '11-30', label: '11 a 30 funcionários' },
+  { value: '31-100', label: '31 a 100 funcionários' },
+  { value: '100+', label: 'Mais de 100 funcionários' },
 ] as const
 
 export const ROUTES = {

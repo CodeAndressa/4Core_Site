@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { MessageCircle, X, HelpCircle, User } from 'lucide-react'
+import Image from 'next/image'
+import { MessageCircle, X, User } from 'lucide-react'
 import { Mascote } from '@/components/ui/Mascote'
 import { CONTACTS } from '@/lib/constants/contacts'
 
@@ -24,9 +25,11 @@ export function FloatingContactMenu({ onOpenChatbot }: FloatingContactMenuProps)
     {
       id: 'suporte',
       href: CONTACTS.suporte.whatsapp,
-      label: 'Suporte Técnico',
-      description: 'Dúvidas e chamados',
-      icon: <HelpCircle className="w-5 h-5" />,
+      label: 'Suporte técnico',
+      description: 'Thayane, para clientes',
+      icon: (
+        <Image src="/images/equipe/thay-avatar.webp" alt="" width={40} height={40} className="size-full object-cover" />
+      ),
       color: '#7B00FF'
     },
     {
@@ -111,6 +114,7 @@ export function FloatingContactMenu({ onOpenChatbot }: FloatingContactMenuProps)
     justifyContent: 'center',
     color: 'white',
     flexShrink: 0,
+    overflow: 'hidden',
     boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
   }
 

@@ -71,7 +71,7 @@ export function ContactForm() {
             <TextField id="name" placeholder="Ex: João da Silva" hasError={Boolean(getFieldError('name'))} {...register('name')} />
           </FormField>
 
-          <FormField id="email" label="E-mail corporativo" required error={getFieldError('email')}>
+          <FormField id="email" label="E-mail (opcional)" error={getFieldError('email')}>
             <TextField
               id="email"
               type="email"

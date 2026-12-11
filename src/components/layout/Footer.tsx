@@ -171,7 +171,7 @@ export function Footer() {
           <div className="flex flex-col items-center gap-6 text-center">
             <div className="flex gap-8 text-[10px] font-bold uppercase tracking-[0.2em] text-white/20">
               <Link href="/privacidade" className="hover:text-white transition-colors">Privacidade</Link>
-              <Link href="/compliance" className="hover:text-white transition-colors">Compliance</Link>
+              <Link href="/compliance" className="hover:text-white transition-colors">Portaria 671 e LGPD</Link>
             </div>
             <div className="flex flex-col items-center gap-2">
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/20">© {currentYear} {company.name}. Todos os direitos reservados.</p>

@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, MapPin, MessageCircle, Package, Plus, ShieldCheck, Wrench } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Cloud, MapPin, MessageCircle, Package, Plus, ScanFace, ShieldCheck, Smartphone, Wrench } from 'lucide-react'
 import { getWhatsAppUrl } from '@/lib/constants'
 import { duvidas } from '@/data/duvidas'
 import { LinhaQueDesenha, PalavrasSobem, Reveal } from './movimento'
@@ -90,7 +90,7 @@ function PrimeiraTela() {
         {/* min-w-0: sem isso a fila de atalhos alarga a coluna e corta o texto no celular */}
         <div className="relative z-10 min-w-0">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-brand-lilac">
-            <MapPin className="size-3.5" aria-hidden /> Curitiba e região · Portaria 671
+            <MapPin className="size-3.5" aria-hidden /> Sede em Curitiba · Portaria 671
           </p>
 
           <h1 className="mt-4 text-[2.15rem] leading-[1.05] font-bold tracking-[-0.035em] text-balance sm:text-5xl lg:text-[min(6.6vh,4.4rem)]">
@@ -131,6 +131,56 @@ function PrimeiraTela() {
         </div>
 
         <IlhaFechamento />
+      </div>
+    </section>
+  )
+}
+
+// ---------------------------------------------------------------- o que vem na mensalidade
+// Itens da proposta comercial (Desktop/4Core/contratos). Sem preço até as sócias liberarem.
+
+const itensPlano = [
+  { icone: ScanFace, titulo: 'Relógio de ponto facial', texto: 'REP-P da Portaria 671, com tela touch, Wi-Fi e leitor de cartão.' },
+  { icone: Cloud, titulo: 'Sistema de ponto em nuvem', texto: 'TopPonto: horas, extras, banco de horas, espelho de ponto, AFD e AEJ.' },
+  { icone: Smartphone, titulo: 'Aplicativo no celular', texto: 'Para Android e iPhone, para quem trabalha fora e para consultar o ponto.' },
+  { icone: Wrench, titulo: 'Implantação guiada', texto: 'Cadastro da equipe, horários e banco de horas com a nossa orientação no WhatsApp.' },
+  { icone: MessageCircle, titulo: 'Suporte com gente', texto: 'Pelo WhatsApp, em horário comercial, sem robô no caminho.' },
+  { icone: ShieldCheck, titulo: 'Manutenção e troca', texto: 'Se o relógio der defeito, o conserto ou a troca é com a 4Core.' },
+]
+
+function NoPlano() {
+  return (
+    <section id="plano" className="bg-surface-gray py-14 md:py-20">
+      <div className={`${largura} grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16`}>
+        <Reveal className="lg:sticky lg:top-32 lg:self-start">
+          <p className="text-xs font-semibold tracking-[0.18em] text-brand-vibrant uppercase">Na mensalidade</p>
+          <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-brand-deep md:text-5xl">
+            Tudo o que vem no plano, sem conta surpresa.
+          </h2>
+          <p className="mt-4 max-w-md text-base text-text-secondary md:text-lg">
+            O valor depende de quantas pessoas batem ponto. Mande o número no WhatsApp e o comercial responde com o preço.
+          </p>
+          <BotaoOrcamento origem="plano" className="mt-6 w-full sm:w-auto" fundo="claro" />
+        </Reveal>
+        <ul className="grid grid-cols-2 gap-3">
+          {itensPlano.map((item, i) => {
+            const Icone = item.icone
+            return (
+              <li key={item.titulo}>
+                <Reveal atraso={i * 0.05} className="flex h-full flex-col gap-3 rounded-[24px] bg-white p-4 ring-1 ring-brand-light sm:flex-row sm:gap-4 sm:p-5">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-light/70 text-brand-vibrant">
+                    <Icone className="size-5" aria-hidden />
+                  </span>
+                  <span>
+                    <span className="block text-sm leading-snug font-bold text-brand-deep sm:text-base">{item.titulo}</span>
+                    {/* no celular só o título, para a seção não virar uma tela inteira de rolagem */}
+                    <span className="mt-1 hidden text-sm leading-relaxed text-text-secondary sm:block">{item.texto}</span>
+                  </span>
+                </Reveal>
+              </li>
+            )
+          })}
+        </ul>
       </div>
     </section>
   )
@@ -206,13 +256,13 @@ export function ComoFunciona({ fundo = 'cinza' }: { fundo?: 'cinza' | 'branco' }
 export const solucoes = [
   {
     nome: 'Relógio de ponto',
-    texto: 'Facial, digital, cartão ou QR Code. Certificado para a Portaria 671.',
+    texto: 'Facial, digital, cartão ou QR Code. REP-P da Portaria 671.',
     imagem: '/images/products/facial-reader.png',
     href: '/solucoes/relogio-de-ponto',
   },
   {
     nome: 'Ponto no celular e na web',
-    texto: 'Para quem trabalha fora: batida com localização e foto.',
+    texto: 'Para quem trabalha fora: ponto pelo aplicativo no celular.',
     imagem: '/images/products/app-mobile.png',
     cheia: true,
     // no mosaico da tela grande todos os cartões usam recorte de produto, no mesmo fundo
@@ -551,7 +601,7 @@ export function ChamadaFinal({
         <h2 className="mx-auto max-w-5xl text-3xl font-bold tracking-[-0.03em] text-balance md:text-5xl xl:text-6xl">
           <PalavrasSobem>{titulo}</PalavrasSobem>
         </h2>
-        <p className="mt-4 text-base text-white/70 md:text-lg">Atendimento em Curitiba e região metropolitana.</p>
+        <p className="mt-4 text-base text-white/70 md:text-lg">Sede em Curitiba. O relógio é enviado para a sua empresa.</p>
         <div className="mt-8 flex flex-col items-center gap-5">
           <BotaoOrcamento origem="chamada_final" mensagem={mensagem} className="w-full sm:w-auto" />
           <QuemResponde />
@@ -566,6 +616,7 @@ export function HomeNova() {
     <>
       <PrimeiraTela />
       <Solucoes />
+      <NoPlano />
       <ComoFunciona />
       <AntesDepois />
       <Duvidas />

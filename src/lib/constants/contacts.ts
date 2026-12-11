@@ -15,7 +15,7 @@ export const CONTACTS = {
   ],
   suporte: {
     label: 'Suporte',
-    phone: '+55 41 9893-9811',
+    phone: '+55 41 98939-8811',
     tel: 'tel:+5541989398811',
     whatsapp: 'https://wa.me/5541989398811',
   },

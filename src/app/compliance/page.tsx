@@ -1,191 +1,73 @@
-import { Metadata } from 'next'
-import { Container } from '@/components/ui/Container'
+import type { Metadata } from 'next'
+import Link from 'next/link'
 import { company } from '@/data/company'
 
+// Reescrita em 11/12/2026: a versão anterior listava testes de invasão, ISO, auditorias internas
+// e canal de denúncias que a 4Core não tem. Aqui fica só o que é verdade: Portaria 671 e dados.
+
 export const metadata: Metadata = {
-  title: 'Compliance | 4Core',
-  description: 'Programa de Compliance e Conformidade Legal da 4Core',
+  title: 'Portaria 671 e proteção de dados',
+  description:
+    'Como o relógio de ponto e o sistema da 4Core atendem a Portaria 671 e como os dados dos funcionários, inclusive o rosto, são tratados.',
 }
 
-export default function CompliancePage() {
+const largura = 'mx-auto w-full max-w-[1760px] px-5 sm:px-8 lg:px-12 xl:px-16'
+
+const blocos = [
+  {
+    titulo: 'Portaria 671',
+    itens: [
+      'O relógio de ponto facial é um REP-P, o tipo de registro por programa definido na Portaria 671/2021 do Ministério do Trabalho.',
+      'O sistema de ponto TopPonto guarda cada marcação com data e hora e gera o AFD (arquivo das marcações), o AEJ (arquivo da jornada) e o espelho de ponto, que a fiscalização pode pedir.',
+      'O funcionário tem acesso ao comprovante de cada marcação.',
+    ],
+  },
+  {
+    titulo: 'Dados dos funcionários',
+    itens: [
+      'Para marcar o ponto pelo rosto, o relógio guarda a imagem facial de cada funcionário. É um dado sensível pela LGPD (Lei 13.709/2018, art. 11).',
+      'A empresa que contrata decide quem é cadastrado e para quê. A 4Core usa esses dados só para o controle de jornada.',
+      'Dúvidas sobre os dados ou pedido de um titular: escreva para o e-mail abaixo.',
+    ],
+  },
+]
+
+export default function Pagina() {
   return (
-    <main className="min-h-screen bg-white">
-      <Container className="py-24 lg:py-32">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl lg:text-5xl font-bold text-brand-deep mb-8">
-            Programa de Compliance
+    <>
+      <section className="nebula-stage text-white">
+        <div className={`${largura} pt-28 pb-12 lg:pt-36 lg:pb-14`}>
+          <p className="text-xs font-semibold tracking-[0.18em] text-brand-lilac uppercase">Conformidade</p>
+          <h1 className="mt-4 max-w-4xl text-[2.15rem] leading-[1.05] font-bold tracking-[-0.035em] text-balance sm:text-5xl lg:text-[min(6vh,3.8rem)]">
+            Portaria 671 e proteção de dados.
           </h1>
-          
-          <div className="prose prose-lg max-w-none space-y-8 text-gray-700">
-            <p className="text-xl text-gray-600 leading-relaxed">
-              Última atualização: {new Date().toLocaleDateString('pt-BR')}
-            </p>
-
-            <section>
-              <h2 className="text-2xl font-bold text-brand-deep mt-12 mb-4">1. Compromisso com a Conformidade</h2>
-              <p>
-                A <strong>{company.name}</strong> mantém um rigoroso programa de compliance para garantir que todas as suas 
-                operações estejam em conformidade com as leis, regulamentos e normas aplicáveis ao setor de controle de ponto, 
-                acesso e segurança.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-brand-deep mt-12 mb-4">2. Legislação Trabalhista</h2>
-              <p>
-                Nossas soluções de controle de ponto estão em total conformidade com:
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li><strong>CLT (Consolidação das Leis do Trabalho):</strong> Artigos 74 e seguintes sobre registro de jornada</li>
-                <li><strong>Portaria MTP nº 671/2021:</strong> Regulamentação do registro eletrônico de ponto</li>
-                <li><strong>Portaria MTP nº 373/2011:</strong> Sistemas alternativos de controle de jornada</li>
-                <li><strong>Reforma Trabalhista (Lei 13.467/2017):</strong> Novas modalidades de trabalho</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-brand-deep mt-12 mb-4">3. Proteção de Dados (LGPD)</h2>
-              <p>
-                Nosso programa de compliance em proteção de dados inclui:
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li><strong>Adequação à LGPD:</strong> Todos os processos seguem a Lei nº 13.709/2018</li>
-                <li><strong>Dados Biométricos:</strong> Tratamento especial conforme Art. 11 da LGPD</li>
-                <li><strong>Consentimento Expresso:</strong> Coleta de autorização para dados sensíveis</li>
-                <li><strong>Direitos dos Titulares:</strong> Garantia de acesso, correção e exclusão de dados</li>
-                <li><strong>Segurança da Informação:</strong> Medidas técnicas e administrativas robustas</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-brand-deep mt-12 mb-4">4. Certificações e Homologações</h2>
-              <p>
-                A 4Core trabalha exclusivamente com equipamentos e softwares que possuem:
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li><strong>Certificação MTE/MTP:</strong> Registro no Ministério do Trabalho e Emprego</li>
-                <li><strong>Homologação INMETRO:</strong> Quando aplicável aos equipamentos</li>
-                <li><strong>Conformidade com Normas Técnicas:</strong> ABNT, ISO e padrões internacionais</li>
-                <li><strong>Certificação de Segurança:</strong> Testes de vulnerabilidade e penetração</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-brand-deep mt-12 mb-4">5. Código de Conduta</h2>
-              <p>
-                Nosso código de conduta estabelece princípios fundamentais:
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li><strong>Ética e Integridade:</strong> Transparência em todas as relações comerciais</li>
-                <li><strong>Anticorrupção:</strong> Tolerância zero com práticas ilícitas</li>
-                <li><strong>Respeito aos Direitos Humanos:</strong> Dignidade e igualdade</li>
-                <li><strong>Sustentabilidade:</strong> Responsabilidade socioambiental</li>
-                <li><strong>Confidencialidade:</strong> Proteção de informações sensíveis</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-brand-deep mt-12 mb-4">6. Segurança Jurídica Operativa</h2>
-              <p>
-                Oferecemos consultoria especializada para garantir:
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>Conformidade com legislação trabalhista vigente</li>
-                <li>Adequação de processos às normas regulamentadoras</li>
-                <li>Documentação legal completa e atualizada</li>
-                <li>Suporte em auditorias e fiscalizações</li>
-                <li>Treinamento de equipes sobre compliance</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-brand-deep mt-12 mb-4">7. Gestão de Riscos</h2>
-              <p>
-                Mantemos processos contínuos de:
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>Identificação e avaliação de riscos legais e operacionais</li>
-                <li>Monitoramento de mudanças legislativas</li>
-                <li>Atualização de sistemas e procedimentos</li>
-                <li>Planos de contingência e resposta a incidentes</li>
-                <li>Auditorias internas periódicas</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-brand-deep mt-12 mb-4">8. Treinamento e Capacitação</h2>
-              <p>
-                Investimos continuamente em:
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>Capacitação da equipe em compliance e legislação</li>
-                <li>Treinamento de clientes sobre uso correto das soluções</li>
-                <li>Workshops sobre boas práticas e conformidade</li>
-                <li>Materiais educativos e guias de orientação</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-brand-deep mt-12 mb-4">9. Canal de Denúncias</h2>
-              <p>
-                Disponibilizamos canal confidencial para:
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>Relatar violações ao código de conduta</li>
-                <li>Denunciar práticas antiéticas ou ilegais</li>
-                <li>Questionar procedimentos de compliance</li>
-                <li>Sugerir melhorias nos processos</li>
-              </ul>
-              <div className="bg-gray-50 p-6 rounded-lg mt-4">
-                <p><strong>E-mail:</strong> compliance@4core.site</p>
-                <p className="text-sm text-gray-600 mt-2">
-                  Todas as denúncias são tratadas com confidencialidade e sem retaliação.
-                </p>
-              </div>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-brand-deep mt-12 mb-4">10. Responsabilidade Social</h2>
-              <p>
-                A 4Core está comprometida com:
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>Práticas comerciais justas e transparentes</li>
-                <li>Respeito aos direitos trabalhistas</li>
-                <li>Inclusão e diversidade</li>
-                <li>Desenvolvimento sustentável</li>
-                <li>Contribuição para a comunidade local</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-brand-deep mt-12 mb-4">11. Monitoramento e Melhoria Contínua</h2>
-              <p>
-                Nosso programa de compliance é revisado periodicamente para:
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>Incorporar mudanças legislativas</li>
-                <li>Implementar melhores práticas do mercado</li>
-                <li>Corrigir não conformidades identificadas</li>
-                <li>Aprimorar processos e controles</li>
-              </ul>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-bold text-brand-deep mt-12 mb-4">12. Contato</h2>
-              <p>
-                Para questões relacionadas a compliance, entre em contato:
-              </p>
-              <div className="bg-gray-50 p-6 rounded-lg mt-4">
-                <p><strong>E-mail Geral:</strong> {company.email}</p>
-                <p><strong>E-mail Compliance:</strong> compliance@4core.site</p>
-                <p><strong>Telefone:</strong> {company.phone}</p>
-                <p><strong>Localização:</strong> {company.address.city} - {company.address.state}</p>
-              </div>
-            </section>
-          </div>
+          <p className="mt-4 max-w-2xl text-base text-white/70 sm:text-lg">
+            O que o relógio e o sistema entregam para a fiscalização e como os dados da sua equipe são tratados.
+          </p>
         </div>
-      </Container>
-    </main>
+      </section>
+      <section className="bg-white py-14 md:py-20">
+        <div className={`${largura} grid gap-6 lg:grid-cols-2`}>
+          {blocos.map((b) => (
+            <div key={b.titulo} className="rounded-[28px] border border-brand-light p-6 sm:p-8">
+              <h2 className="text-2xl font-bold tracking-[-0.02em] text-brand-deep">{b.titulo}</h2>
+              <ul className="mt-4 space-y-3">
+                {b.itens.map((t) => (
+                  <li key={t.slice(0, 30)} className="flex gap-3 text-base leading-relaxed text-text-secondary">
+                    <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-brand-vibrant" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <p className="text-sm text-text-secondary lg:col-span-2">
+            Contato: <a href={`mailto:${company.email}`} className="font-semibold text-brand-vibrant hover:underline">{company.email}</a>.
+            Para entender os tipos de registro, leia o guia{' '}
+            <Link href="/guia/rep-c-rep-a-rep-p" className="font-semibold text-brand-vibrant hover:underline">REP-C, REP-A ou REP-P</Link>.
+          </p>
+        </div>
+      </section>
+    </>
   )
 }

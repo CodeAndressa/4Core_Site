@@ -38,7 +38,7 @@ function buildEmailHtml(data: ContactFormValues): string {
         <p style="margin: 5px 0;"><strong>Nome:</strong> ${data.name}</p>
         ${data.company ? `<p style="margin: 5px 0;"><strong>Nome empresa:</strong> ${data.company}</p>` : ''}
         <p style="margin: 5px 0;"><strong>Telefone:</strong> ${data.phone}</p>
-        <p style="margin: 5px 0;"><strong>E-mail:</strong> ${data.email}</p>
+        <p style="margin: 5px 0;"><strong>E-mail:</strong> ${data.email || 'não informado'}</p>
         ${data.employees ? `<p style="margin: 5px 0;"><strong>Nº de Funcionários:</strong> ${data.employees}</p>` : ''}
         ${data.message ? `<p style="margin: 15px 0 5px;"><strong>Mensagem:</strong></p><p style="margin: 5px 0;">${data.message}</p>` : ''}
       </div>
@@ -73,7 +73,7 @@ export async function sendContactEmail(
     await transporter.sendMail({
       from: `"Site 4Core" <comercial@4core.site>`,
       to: contactEmail,
-      replyTo: data.email,
+      replyTo: data.email || undefined,
       subject: `Novo lead - Site 4Core`,
       html: buildEmailHtml(data),
     })

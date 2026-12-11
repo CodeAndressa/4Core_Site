@@ -286,7 +286,7 @@ export const solutions: Solution[] = [
     ],
     benefits: [
       'Garantia de execução de rondas',
-      'Relatórios invioláveis',
+      'Relatório de cada ronda',
       'Leitura ultrarrápida',
       'Alta durabilidade',
       'Custo-benefício excelente',
@@ -331,7 +331,7 @@ export const userIntents: UserIntent[] = [
   {
     intent: 'conformidade_legal',
     keywords: ['portaria 671', 'conformidade', 'fiscal', 'auditoria', 'MTP', 'trabalhista'],
-    response: 'Conformidade com a Portaria 671 é fundamental. Todas as nossas soluções são 100% conformes.',
+    response: 'Conformidade com a Portaria 671 é fundamental. O relógio facial é um REP-P da Portaria 671 e o sistema gera os arquivos AFD e AEJ.',
     nextQuestion: 'Vocês já foram auditados pelo Ministério do Trabalho?',
     suggestedSolution: ['rep-p-facial', 'ponto-web'],
   },

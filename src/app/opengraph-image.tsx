@@ -33,7 +33,7 @@ export default async function Image() {
             Relógio de ponto facial, sistema e suporte numa mensalidade só
           </div>
           <div style={{ fontSize: 34, color: '#DFCCFF', marginTop: 28 }}>
-            Controle de ponto e acesso em Curitiba e região
+            Controle de ponto e acesso, com sede em Curitiba
           </div>
         </div>
         <div style={{ display: 'flex', fontSize: 30, color: '#DFCCFF' }}>www.4core.site</div>

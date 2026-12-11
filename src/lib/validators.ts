@@ -72,7 +72,8 @@ const optionalSourceSchema = z.preprocess(
 
 export const contactFormSchema = z.object({
   name: nameSchema,
-  email: emailSchema,
+  // e-mail opcional: quem compra relógio de ponto quer resposta no WhatsApp
+  email: emailSchema.optional().or(z.literal('')),
   phone: phoneSchema,
   company: z.string().max(100, 'Nome da empresa deve ter no máximo 100 caracteres.').optional().or(z.literal('')),
   employees: z.string().max(50, 'Faixa de funcionários inválida.').optional().or(z.literal('')),

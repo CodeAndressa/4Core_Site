@@ -7,6 +7,7 @@ import {
   useRef,
   type ReactElement,
   type ReactNode,
+  Fragment,
 } from 'react'
 import {
   motion,
@@ -118,16 +119,18 @@ export function TextoQueAcende({
   const palavras = texto.split(' ')
   return (
     <p ref={ref} className={className}>
+      {/* espaço de verdade entre as palavras: só margem fazia o Google e o leitor de tela lerem tudo grudado */}
       {palavras.map((p, i) => (
-        <Palavra
-          key={i}
-          progresso={scrollYProgress}
-          faixa={[i / palavras.length, (i + 1) / palavras.length]}
-          parada={!!reduzir}
-          realce={destaque.includes(p.replace(/[.,:!?]/g, ''))}
-        >
-          {p}
-        </Palavra>
+        <Fragment key={i}>
+          <Palavra
+            progresso={scrollYProgress}
+            faixa={[i / palavras.length, (i + 1) / palavras.length]}
+            parada={!!reduzir}
+            realce={destaque.includes(p.replace(/[.,:!?]/g, ''))}
+          >
+            {p}
+          </Palavra>{' '}
+        </Fragment>
       ))}
     </p>
   )
@@ -150,7 +153,7 @@ function Palavra({
   return (
     <motion.span
       style={{ opacity: opacidade }}
-      className={`mr-[0.25em] inline-block ${realce ? 'text-brand-vibrant' : ''}`}
+      className={`inline-block ${realce ? 'text-brand-vibrant' : ''}`}
     >
       {children}
     </motion.span>
