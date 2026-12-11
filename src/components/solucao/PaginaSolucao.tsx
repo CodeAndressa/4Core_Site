@@ -1,5 +1,6 @@
 'use client'
 
+import { Orbe3D } from '@/components/ui/Orbe3D'
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -90,16 +91,8 @@ function Vitrine({ imagem, nome, specs }: { imagem: string; nome: string; specs:
   const reduzir = useReducedMotion()
   return (
     <div className="relative">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-8 -right-10 size-48 rounded-full opacity-90 sm:size-60"
-        style={{
-          background:
-            'radial-gradient(circle at 32% 28%, rgba(255,255,255,0.55) 0, rgba(255,255,255,0) 22%), radial-gradient(circle at 50% 55%, #5B1BD6 0%, #2A0A6B 45%, #0F0022 75%)',
-          boxShadow:
-            'inset -18px -24px 50px rgba(255,138,76,0.55), inset 10px 12px 34px rgba(233,221,255,0.25), 0 30px 80px -20px rgba(123,0,255,0.55)',
-        }}
-      />
+      {/* esfera 3D de pontos atrás da foto */}
+      <Orbe3D pontos={520} className="absolute -top-24 -right-20 size-72 sm:size-96 lg:-top-32 lg:-right-28 lg:size-[440px]" />
       <motion.div
         initial={reduzir ? false : { opacity: 0, y: 24, rotate: -1.5 }}
         animate={{ opacity: 1, y: 0, rotate: 0 }}

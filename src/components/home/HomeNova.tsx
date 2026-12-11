@@ -101,7 +101,7 @@ function PrimeiraTela() {
     <section id="inicio" className="nebula-stage text-white">
       <div className={`${largura} grid gap-8 pt-24 pb-14 lg:min-h-svh lg:grid-cols-[1.15fr_1fr] lg:content-center lg:items-center lg:gap-14 lg:pt-28 lg:pb-10`}>
         {/* min-w-0: sem isso a fila de atalhos alarga a coluna e corta o texto no celular */}
-        <div className="min-w-0">
+        <div className="relative z-10 min-w-0">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-brand-lilac">
             <MapPin className="size-3.5" aria-hidden /> Curitiba e região · Portaria 671
           </p>

@@ -1,5 +1,6 @@
 'use client'
 
+import { Orbe3D } from '@/components/ui/Orbe3D'
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
@@ -157,6 +158,9 @@ export function IlhaFechamento() {
 
   return (
     <div className="relative">
+      {/* esfera 3D de pontos girando atrás do painel (substitui a bola de vidro) */}
+      <Orbe3D className="absolute top-1/2 left-1/2 size-[130%] max-h-[560px] max-w-[560px] -translate-x-1/2 -translate-y-1/2 opacity-80 sm:size-[115%] lg:top-[calc(8vh+186px)] lg:left-[220px] lg:size-[min(820px,96vh)] lg:max-h-none lg:max-w-none lg:opacity-100" />
+
       {/* foto do equipamento, só em tela grande */}
       <div aria-hidden className="pointer-events-none absolute top-0 right-0 hidden w-[min(34%,30vh)] lg:block">
         <Image
@@ -168,18 +172,6 @@ export function IlhaFechamento() {
           priority
         />
       </div>
-
-      {/* esfera de vidro com degradê atrás da ilha */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-10 -left-16 size-56 rounded-full opacity-90 sm:size-64 lg:-left-24"
-        style={{
-          background:
-            'radial-gradient(circle at 32% 28%, rgba(255,255,255,0.55) 0, rgba(255,255,255,0) 22%), radial-gradient(circle at 50% 55%, #5B1BD6 0%, #2A0A6B 45%, #0F0022 75%)',
-          boxShadow:
-            'inset -18px -24px 50px rgba(255,138,76,0.55), inset 10px 12px 34px rgba(233,221,255,0.25), 0 30px 80px -20px rgba(123,0,255,0.55)',
-        }}
-      />
 
       {/* altura reservada: a ilha cresce dentro dela e não empurra a página */}
       <div className="relative flex min-h-[372px] items-start justify-center lg:mt-[8vh] lg:max-w-[440px] lg:justify-start">
