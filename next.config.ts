@@ -62,7 +62,8 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: 'Cache-Control',
-            value: 'public, max-age=86400, stale-while-revalidate=604800, stale-if-error=604800',
+            // páginas: o navegador confere a cada visita (antes guardava 1 dia e mostrava a versão velha depois de publicar)
+            value: 'public, max-age=0, must-revalidate',
           },
         ],
       },

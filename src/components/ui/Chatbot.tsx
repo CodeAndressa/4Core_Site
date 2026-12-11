@@ -98,7 +98,7 @@ export function Chatbot({
       setMessages([
         {
           role: 'assistant',
-          content: 'Olá! 👋 Vi que você está avaliando nossas soluções. Quer ajuda de um especialista para encontrar a melhor opção para a sua empresa?',
+          content: 'Oi! Pode perguntar sobre relógio de ponto, ponto no celular, catracas ou a Portaria 671. Se quiser orçamento, me diga quantas pessoas batem ponto que eu passo para o comercial no WhatsApp.',
         },
       ])
     }
@@ -399,9 +399,6 @@ export function Chatbot({
             Enviar
           </button>
         </div>
-        <p className="text-xs text-gray-500 mt-2 text-center">
-          Tecnologia Groq AI
-        </p>
       </div>
     </div>
     </div>

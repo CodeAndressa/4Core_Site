@@ -7,7 +7,6 @@ import { Footer } from '@/components/layout/Footer'
 import { FloatingContactMenu } from '@/components/layout/FloatingContactMenu'
 import { Chatbot } from '@/components/ui/Chatbot'
 import { cn } from '@/lib/utils'
-import { registerServiceWorker } from '@/lib/sw-registration'
 import { observeWebVitals } from '@/lib/web-vitals'
 
 interface AppShellProps {
@@ -29,8 +28,7 @@ export function AppShell({ children }: AppShellProps) {
   useEffect(() => {
     setHasMounted(true)
     
-    // Register Service Worker for offline support & caching
-    registerServiceWorker()
+    // service worker desligado (public/sw.js se remove sozinho): servia página antiga depois de publicar
     
     // Start observing Web Vitals (LCP, FCP, CLS, FID, TTFB)
     observeWebVitals()
@@ -40,18 +38,8 @@ export function AppShell({ children }: AppShellProps) {
       return
     }
     
-    // Abrir sozinho em 3s cobria a oferta (no celular, a tela inteira) antes
-    // de a pessoa ler. Agora: só no computador, depois de 20s, e nunca de novo
-    // se ela já fechou o chat nesta visita.
-    const isDesktop = window.matchMedia('(min-width: 1024px)').matches
-    if (!isDesktop || sessionStorage.getItem('chatbot_dismissed') === '1') {
-      return
-    }
-    const timer = setTimeout(() => {
-      setChatbotOpen(true)
-    }, 20000)
-    
-    return () => clearTimeout(timer)
+    // O chat não abre mais sozinho: cobria a oferta e o objetivo da página é o WhatsApp.
+    // Abre pelo mascote, pelo menu flutuante ou pela barra do celular.
   }, [isAdminRoute, isHomeRoute])
 
   // a barra fixa do celular abre o chat por evento, sem depender deste estado

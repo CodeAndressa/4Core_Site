@@ -4,18 +4,19 @@ import { useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, ChevronDown, MapPin, ShieldCheck, Wrench } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, MapPin, Plus, ShieldCheck, Wrench } from 'lucide-react'
 import { getWhatsAppUrl } from '@/lib/constants'
-import { FaixaRolagem, LinhaQueDesenha, PalavrasSobem, Reveal, TextoQueAcende } from './movimento'
+import { duvidas } from '@/data/duvidas'
+import { LinhaQueDesenha, PalavrasSobem, Reveal } from './movimento'
 import { IlhaFechamento } from './IlhaFechamento'
-import { EquipePendurada } from './EquipePendurada'
 import { BotaoBrilho } from './BotaoBrilho'
 
 // Home pensada primeiro para o celular (55% das visitas desde abril/2026, tabela events do Supabase).
 // A primeira tela vende sozinha: o que é, para quem, onde, o botão de WhatsApp, quem responde
 // e o painel que mostra o trabalho acontecendo.
 
-export const largura = 'mx-auto w-full max-w-6xl px-5 sm:px-8'
+// largura de todo o site (o cabeçalho e o rodapé usam a mesma, via Container)
+export const largura = 'mx-auto w-full max-w-[1760px] px-5 sm:px-8 lg:px-12 xl:px-16'
 
 export const MENSAGEM_ORCAMENTO =
   'Olá! Quero um orçamento de controle de ponto. Na minha empresa são ___ pessoas batendo ponto.'
@@ -87,7 +88,7 @@ export function QuemResponde({ claro = false }: { claro?: boolean }) {
       </div>
       <p className={`text-sm leading-snug ${claro ? 'text-text-secondary' : 'text-white/70'}`}>
         Quem responde é a <strong className={claro ? 'text-brand-deep' : 'text-white'}>Larissa</strong> ou a{' '}
-        <strong className={claro ? 'text-brand-deep' : 'text-white'}>Danielle</strong>, sócias do comercial.
+        <strong className={claro ? 'text-brand-deep' : 'text-white'}>Danielle</strong>, do comercial.
       </p>
     </div>
   )
@@ -99,12 +100,13 @@ function PrimeiraTela() {
   return (
     <section id="inicio" className="nebula-stage text-white">
       <div className={`${largura} grid gap-8 pt-24 pb-14 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14 lg:pt-36 lg:pb-24`}>
-        <div>
+        {/* min-w-0: sem isso a fila de atalhos alarga a coluna e corta o texto no celular */}
+        <div className="min-w-0">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-brand-lilac">
             <MapPin className="size-3.5" aria-hidden /> Curitiba e região · Portaria 671
           </p>
 
-          <h1 className="mt-4 text-[2.15rem] leading-[1.05] font-bold tracking-[-0.035em] text-balance sm:text-5xl lg:text-[3.6rem]">
+          <h1 className="mt-4 text-[2.15rem] leading-[1.05] font-bold tracking-[-0.035em] text-balance sm:text-5xl lg:text-[3.6rem] xl:text-[4.4rem] 2xl:text-[5rem]">
             <PalavrasSobem aoCarregar atraso={0.05}>
               Relógio de ponto instalado, configurado e{' '}
               {/* cor sólida: degradê com bg-clip não pega nas palavras animadas uma a uma */}
@@ -112,7 +114,7 @@ function PrimeiraTela() {
             </PalavrasSobem>
           </h1>
 
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg xl:max-w-2xl xl:text-xl">
             A 4Core cuida do equipamento, do sistema e do fechamento do ponto todo mês. Você não perde dia
             conferindo planilha.
           </p>
@@ -121,44 +123,27 @@ function PrimeiraTela() {
             <BotaoOrcamento origem="primeira_tela" className="w-full sm:w-auto sm:self-start" />
             <QuemResponde />
           </div>
+
+          {/* atalhos: quem já sabe o que quer vai direto, sem rolar a página */}
+          <nav aria-label="Ir direto para" className="mt-8">
+            <p className="text-xs font-medium text-white/50">Ou vá direto para</p>
+            <ul className="-mx-5 mt-3 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
+              {solucoes.map((s) => (
+                <li key={s.href} className="shrink-0">
+                  <Link
+                    href={s.href}
+                    className="group inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-4 text-sm font-medium text-white/85 backdrop-blur transition-colors hover:border-white/40 hover:bg-white/10 hover:text-white"
+                  >
+                    {s.nome}
+                    <ArrowUpRight className="size-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
         <IlhaFechamento />
-      </div>
-    </section>
-  )
-}
-
-// ---------------------------------------------------------------- 2. faixa
-
-function Faixa() {
-  return (
-    <FaixaRolagem
-      className="border-y border-brand-lilac/40 bg-brand-light py-4 text-lg font-semibold text-brand-deep md:text-2xl"
-      itens={[
-        'Relógio facial',
-        'Ponto no celular',
-        'Catracas',
-        'Controle de acesso',
-        'Integração com a folha',
-        'Bastão de ronda',
-      ]}
-    />
-  )
-}
-
-// ---------------------------------------------------------------- 3. dor
-
-function Dor() {
-  return (
-    <section className="bg-white py-16 md:py-24">
-      <div className={largura}>
-        <p className="text-xs font-semibold tracking-[0.18em] text-brand-vibrant uppercase">O problema de verdade</p>
-        <TextoQueAcende
-          className="mt-4 max-w-4xl text-[1.65rem] leading-[1.2] font-bold tracking-[-0.03em] text-brand-deep md:text-5xl"
-          texto="O relógio chega numa caixa. O trabalho começa depois: configurar, cadastrar a equipe, gerar os arquivos certos e fechar a folha todo mês. É essa parte que a 4Core faz por você."
-          destaque={['4Core', 'faz', 'por', 'você']}
-        />
       </div>
     </section>
   )
@@ -187,7 +172,7 @@ const passos = [
 export function ComoFunciona({ fundo = 'cinza' }: { fundo?: 'cinza' | 'branco' }) {
   const lista = useRef<HTMLOListElement>(null)
   return (
-    <section id="como-funciona" className={`${fundo === 'cinza' ? 'bg-surface-gray' : 'bg-white'} py-16 md:py-24`}>
+    <section id="como-funciona" className={`${fundo === 'cinza' ? 'bg-surface-gray' : 'bg-white'} py-14 md:py-20`}>
       <div className={`${largura} grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16`}>
         <Reveal>
           <p className="text-xs font-semibold tracking-[0.18em] text-brand-vibrant uppercase">Como funciona</p>
@@ -238,6 +223,8 @@ export const solucoes = [
     texto: 'Para quem trabalha fora: batida com localização e foto.',
     imagem: '/images/products/app-mobile.png',
     cheia: true,
+    // no mosaico da tela grande todos os cartões usam recorte de produto, no mesmo fundo
+    recorte: '/images/products/software-web.png',
     href: '/solucoes/ponto-web',
   },
   {
@@ -262,7 +249,7 @@ export const solucoes = [
 
 function Solucoes() {
   return (
-    <section id="solucoes" className="bg-white py-16 md:py-24">
+    <section id="solucoes" className="bg-white py-14 md:py-20">
       <div className={largura}>
         <Reveal className="flex items-end justify-between gap-6">
           <div>
@@ -273,15 +260,18 @@ function Solucoes() {
           </div>
           <Link
             href="/solucoes"
-            className="hidden shrink-0 items-center gap-1 text-sm font-semibold text-brand-vibrant md:inline-flex"
+            className="group hidden shrink-0 items-center gap-2 rounded-full border border-brand-deep/15 py-2 pr-2 pl-5 text-sm font-semibold text-brand-deep transition-colors hover:border-brand-deep/40 md:inline-flex"
           >
-            Ver todas <ArrowUpRight className="size-4" aria-hidden />
+            Ver todas
+            <span className="grid size-8 place-items-center rounded-full bg-brand-deep text-white transition-transform duration-300 group-hover:rotate-45">
+              <ArrowUpRight className="size-4" aria-hidden />
+            </span>
           </Link>
         </Reveal>
       </div>
 
       {/* carrossel de arrastar: no celular cada cartão ocupa quase a tela e encaixa ao soltar */}
-      <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-4 [scrollbar-width:none] sm:scroll-px-8 sm:px-8 lg:mx-auto lg:max-w-6xl lg:grid lg:grid-cols-3 lg:overflow-visible [&::-webkit-scrollbar]:hidden">
+      <div className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-4 [scrollbar-width:none] sm:scroll-px-8 sm:px-8 lg:hidden [&::-webkit-scrollbar]:hidden">
         {solucoes.map((s) => (
           // sem animação de entrada aqui: cartão fora da tela ficaria invisível e o próximo não "espiaria" na borda
           <div key={s.nome} className="w-[78vw] max-w-[340px] shrink-0 snap-start lg:w-auto lg:max-w-none">
@@ -294,7 +284,7 @@ function Solucoes() {
                   src={s.imagem}
                   alt={s.nome}
                   fill
-                  sizes="(min-width: 1024px) 340px, 78vw"
+                  sizes="(min-width: 1280px) 330px, (min-width: 1024px) 30vw, 78vw"
                   className={`transition-transform duration-500 group-hover:scale-105 ${
                     'cheia' in s && s.cheia ? 'object-cover' : 'object-contain p-6'
                   }`}
@@ -317,6 +307,70 @@ function Solucoes() {
       <p className="mt-2 px-5 text-xs text-text-muted lg:hidden" aria-hidden>
         Arraste para o lado para ver mais
       </p>
+
+      {/* tela grande: mosaico com o relógio de ponto em destaque e os outros quatro ao lado */}
+      <div className={`${largura} mt-10 hidden h-[clamp(560px,46vw,720px)] grid-cols-4 grid-rows-2 gap-4 lg:grid`}>
+        {solucoes.map((s, i) => {
+          const imagem = 'recorte' in s && s.recorte ? s.recorte : s.imagem
+          if (i === 0) {
+            return (
+              <Link
+                key={s.nome}
+                href={s.href}
+                className="group relative col-span-2 row-span-2 overflow-hidden rounded-[32px] bg-[radial-gradient(120%_90%_at_80%_100%,#5b21b6_0%,#1a0640_55%,#0f0022_100%)] p-10 text-white"
+              >
+                <span className="pointer-events-none absolute -right-24 -bottom-24 size-[28rem] rounded-full bg-brand-vibrant/30 blur-3xl" />
+                <div className="relative z-10 max-w-[46%]">
+                  <p className="text-xs font-semibold tracking-[0.18em] text-brand-lilac uppercase">Controle de jornada</p>
+                  <h3 className="mt-3 text-4xl font-bold tracking-[-0.03em] xl:text-5xl">{s.nome}</h3>
+                  <p className="mt-4 text-lg leading-relaxed text-white/70">{s.texto}</p>
+                </div>
+                <span className="absolute bottom-10 left-10 z-10 inline-flex items-center gap-3 font-semibold">
+                  Ver modelos
+                  <span className="grid size-11 place-items-center rounded-full bg-white text-brand-deep transition-transform duration-300 group-hover:-rotate-45">
+                    <ArrowRight className="size-4" aria-hidden />
+                  </span>
+                </span>
+                <div className="absolute top-[8%] right-[4%] bottom-[6%] w-[48%]">
+                  <Image
+                    src={imagem}
+                    alt={s.nome}
+                    fill
+                    sizes="40vw"
+                    className="object-contain drop-shadow-[0_40px_60px_rgba(0,0,0,0.55)] transition-transform duration-700 group-hover:scale-[1.04] group-hover:-rotate-2"
+                  />
+                </div>
+              </Link>
+            )
+          }
+          return (
+            <Link
+              key={s.nome}
+              href={s.href}
+              className="group relative overflow-hidden rounded-[28px] bg-[linear-gradient(160deg,#f3ecff_0%,#f7f7fa_60%)] p-6 ring-1 ring-black/[0.04] transition-colors duration-300 hover:bg-[linear-gradient(160deg,#ebdfff_0%,#f3f0fa_60%)]"
+            >
+              <div className="absolute top-5 right-5 h-[52%] w-[58%]">
+                <Image
+                  src={imagem}
+                  alt={s.nome}
+                  fill
+                  sizes="18vw"
+                  className="object-contain object-right-top transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="absolute inset-x-6 bottom-6 flex items-end justify-between gap-4">
+                <div>
+                  <h3 className="text-xl font-bold text-brand-deep xl:text-2xl">{s.nome}</h3>
+                  <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-text-secondary">{s.texto}</p>
+                </div>
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-deep text-white transition-all duration-300 group-hover:-rotate-45 group-hover:bg-brand-vibrant">
+                  <ArrowRight className="size-4" aria-hidden />
+                </span>
+              </div>
+            </Link>
+          )
+        })}
+      </div>
     </section>
   )
 }
@@ -336,10 +390,12 @@ function AntesDepois() {
   const reduzir = useReducedMotion()
   return (
     <section className="nebula-stage py-16 text-white md:py-24">
-      <div className={`${largura} max-w-3xl`}>
+      <div className={`${largura} grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16`}>
+        <div className="lg:sticky lg:top-32 lg:self-start">
         <Reveal>
           <p className="text-xs font-semibold tracking-[0.18em] text-brand-lilac uppercase">Compare</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] md:text-5xl">Como fica o seu mês.</h2>
+          <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] md:text-5xl xl:text-6xl">Como fica o seu mês.</h2>
+          <p className="mt-4 hidden max-w-md text-lg text-white/65 lg:block">Troque a chave e veja o que muda em cada parte do fechamento.</p>
         </Reveal>
 
         {/* chave de duas posições */}
@@ -369,12 +425,13 @@ function AntesDepois() {
             )
           })}
         </div>
+        </div>
 
-        <ul className="mt-6 divide-y divide-white/10 rounded-3xl border border-white/10 bg-white/[0.04]">
+        <ul className="divide-y divide-white/10 rounded-3xl border border-white/10 bg-white/[0.04] lg:mt-0">
           {comparacao.map((linha, i) => (
-            <li key={linha.tema} className="px-5 py-4">
-              <p className="text-xs font-medium text-white/50">{linha.tema}</p>
-              <div className="relative mt-1 min-h-6 overflow-hidden">
+            <li key={linha.tema} className="px-5 py-4 lg:grid lg:grid-cols-[13rem_1fr] lg:items-center lg:gap-6 lg:px-8 lg:py-6">
+              <p className="text-xs font-medium text-white/50 lg:text-sm">{linha.tema}</p>
+              <div className="relative mt-1 min-h-6 overflow-hidden lg:mt-0">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.p
                     key={com4core ? 'com' : 'sem'}
@@ -403,7 +460,7 @@ function AntesDepois() {
                           }
                     }
                     transition={{ duration: 0.55, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                    className={`text-base font-semibold ${com4core ? 'text-white' : 'text-white/60 line-through decoration-white/30'}`}
+                    className={`text-base font-semibold lg:text-xl ${com4core ? 'text-white' : 'text-white/60 line-through decoration-white/30'}`}
                   >
                     {com4core ? linha.com : linha.sem}
                   </motion.p>
@@ -417,81 +474,49 @@ function AntesDepois() {
   )
 }
 
-// ---------------------------------------------------------------- 7. quem atende
-
-function QuemAtende() {
-  return (
-    <section id="quem-atende" className="bg-white py-16 md:py-24">
-      <div className={`${largura} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
-        <Reveal>
-          <EquipePendurada />
-        </Reveal>
-        <Reveal atraso={0.1}>
-          <p className="text-xs font-semibold tracking-[0.18em] text-brand-vibrant uppercase">Quem atende</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-brand-deep md:text-5xl">
-            Quatro sócias, cada uma cuidando de uma parte.
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-text-secondary md:text-lg">
-            A 4Core é uma empresa de Curitiba tocada pelas sócias: comercial, suporte e TI. Você não cai numa central: fala com quem
-            conhece o seu relógio, a sua equipe e o jeito que a sua empresa fecha o ponto.
-          </p>
-          <div className="mt-6">
-            <QuemResponde claro />
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  )
-}
-
 // ---------------------------------------------------------------- 8. dúvidas
 
-const duvidas = [
-  {
-    p: 'Quanto custa?',
-    r: 'Depende de quantas pessoas batem ponto e do equipamento. Mande no WhatsApp o número de funcionários e a gente responde com o valor.',
-  },
-  {
-    p: 'Vocês vendem o relógio ou só o sistema?',
-    r: 'Os dois. A 4Core fornece o relógio (facial, digital, cartão ou QR Code), o sistema de ponto e faz a instalação e a configuração.',
-  },
-  {
-    p: 'Está de acordo com a Portaria 671?',
-    r: 'Sim. Os relógios são certificados e o sistema gera os arquivos AFD e AEJ que a Portaria 671 pede.',
-  },
-  {
-    p: 'Funciona com o meu sistema de folha?',
-    r: 'O sistema exporta para os sistemas de folha mais usados, como TOTVS, Senior, Alterdata e Domínio. Na visita técnica a gente confere o seu.',
-  },
-  {
-    p: 'E quem trabalha fora da empresa?',
-    r: 'Tem o ponto pelo celular, com localização e foto, que cai no mesmo sistema do relógio.',
-  },
-]
 
 function Duvidas() {
   const [aberta, setAberta] = useState<number | null>(0)
   const reduzir = useReducedMotion()
   return (
-    <section id="duvidas" className="bg-surface-gray py-16 md:py-24">
-      <div className={`${largura} max-w-3xl`}>
-        <Reveal>
+    <section id="duvidas" className="bg-surface-gray py-14 md:py-20">
+      <div className={`${largura} grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16`}>
+        <Reveal className="lg:sticky lg:top-32 lg:self-start">
           <p className="text-xs font-semibold tracking-[0.18em] text-brand-vibrant uppercase">Dúvidas</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-brand-deep md:text-5xl">Perguntas de quem está escolhendo.</h2>
+          <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-brand-deep md:text-5xl xl:text-6xl">
+            Perguntas de quem está escolhendo.
+          </h2>
+          <div className="mt-8 hidden flex-col gap-4 lg:flex">
+            <p className="max-w-sm text-base text-text-secondary">Não achou a sua? Pergunte direto para o comercial.</p>
+            <BotaoOrcamento origem="duvidas" className="self-start" />
+          </div>
         </Reveal>
-        <div className="mt-8 space-y-3">
+
+        <div className="rounded-[32px] bg-white p-2 ring-1 ring-black/[0.05]">
           {duvidas.map((d, i) => {
             const estaAberta = aberta === i
             return (
-              <div key={d.p} className="rounded-2xl border border-border-default bg-white">
+              <div
+                key={d.p}
+                className={`rounded-[24px] transition-colors duration-300 ${estaAberta ? 'bg-brand-light/60' : 'hover:bg-surface-gray/70'}`}
+              >
                 <button
                   onClick={() => setAberta(estaAberta ? null : i)}
                   aria-expanded={estaAberta}
-                  className="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                  className="flex min-h-16 w-full items-center gap-4 px-4 py-4 text-left sm:px-5"
                 >
-                  <span className="text-base font-semibold text-brand-deep">{d.p}</span>
-                  <motion.span animate={{ rotate: estaAberta ? 180 : 0 }} transition={{ duration: reduzir ? 0 : 0.25 }}>
-                    <ChevronDown className="size-5 text-brand-vibrant" aria-hidden />
+                  <span className="w-6 shrink-0 font-mono text-sm font-semibold text-brand-vibrant/70">0{i + 1}</span>
+                  <span className="flex-1 text-base font-semibold text-brand-deep md:text-lg">{d.p}</span>
+                  <motion.span
+                    animate={{ rotate: estaAberta ? 45 : 0 }}
+                    transition={reduzir ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 26 }}
+                    className={`grid size-9 shrink-0 place-items-center rounded-full transition-colors duration-300 ${
+                      estaAberta ? 'bg-brand-deep text-white' : 'bg-surface-gray text-brand-deep'
+                    }`}
+                  >
+                    <Plus className="size-4" aria-hidden />
                   </motion.span>
                 </button>
                 <AnimatePresence initial={false}>
@@ -503,7 +528,7 @@ function Duvidas() {
                       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="px-5 pb-5 text-base leading-relaxed text-text-secondary">{d.r}</p>
+                      <p className="pr-6 pb-5 pl-14 text-base leading-relaxed text-text-secondary sm:pl-[3.75rem] md:pr-16">{d.r}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -527,8 +552,8 @@ export function ChamadaFinal({
 }) {
   return (
     <section id="chamada-final" className="nebula-stage py-20 text-white md:py-28">
-      <div className={`${largura} max-w-3xl text-center`}>
-        <h2 className="text-3xl font-bold tracking-[-0.03em] text-balance md:text-5xl">
+      <div className={`${largura} text-center`}>
+        <h2 className="mx-auto max-w-5xl text-3xl font-bold tracking-[-0.03em] text-balance md:text-5xl xl:text-6xl">
           <PalavrasSobem>{titulo}</PalavrasSobem>
         </h2>
         <p className="mt-4 text-base text-white/70 md:text-lg">Atendimento em Curitiba e região metropolitana.</p>
@@ -545,12 +570,9 @@ export function HomeNova() {
   return (
     <>
       <PrimeiraTela />
-      <Faixa />
-      <Dor />
-      <ComoFunciona />
       <Solucoes />
+      <ComoFunciona />
       <AntesDepois />
-      <QuemAtende />
       <Duvidas />
       <ChamadaFinal />
     </>

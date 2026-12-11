@@ -135,7 +135,7 @@ export function FloatingContactMenu({ onOpenChatbot }: FloatingContactMenuProps)
   }
 
   return (
-    <div style={containerStyle} data-whatsapp-source="menu_flutuante">
+    <div style={containerStyle} className="menu-contato-flutuante" data-whatsapp-source="menu_flutuante">
       {/* Menu Items */}
       <div style={menuItemContainerStyle}>
         {menuItems.map((item) => (
@@ -219,11 +219,13 @@ export function FloatingContactMenu({ onOpenChatbot }: FloatingContactMenuProps)
           0%, 100% { opacity: 1; }
           50% { opacity: 0.5; }
         }
-        button:hover {
+        /* só dentro do menu: antes valia para todo botão e link do site */
+        .menu-contato-flutuante > button:hover {
           box-shadow: 0 12px 40px rgba(123, 0, 255, 0.6);
           transform: scale(1.1);
         }
-        a:hover, button:not([aria-label]) { 
+        .menu-contato-flutuante > div > a:hover,
+        .menu-contato-flutuante > div > button:hover {
           transform: translateY(-4px);
         }
       `}</style>

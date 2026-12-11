@@ -7,7 +7,11 @@ import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, ArrowRight, ChevronDown, Clock, Shield, Lock } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
-import { ROUTES } from '@/lib/constants'
+import { ROUTES, getWhatsAppUrl } from '@/lib/constants'
+
+const WHATSAPP_ORCAMENTO = getWhatsAppUrl(
+  'Olá! Quero um orçamento de controle de ponto. Na minha empresa são ___ pessoas batendo ponto.',
+)
 
 const solutionsMenu = [
   {
@@ -217,13 +221,16 @@ export function Header() {
           </div>
 
           <div className="flex items-center justify-end gap-2">
-            <Link
-              href={ROUTES.contact}
+            <a
+              href={WHATSAPP_ORCAMENTO}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-whatsapp-source="cabecalho"
               className="hidden md:inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white bg-gradient-to-r from-brand-vibrant to-[#9933FF] hover:from-[#8912FF] hover:to-[#AA4EFF] transition-all duration-200 shadow-[0_16px_30px_-18px_rgba(123,0,255,0.88)]"
             >
-              Falar com especialista
+              Pedir orçamento no WhatsApp
               <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+            </a>
 
             <button
               className={`md:hidden flex items-center justify-center w-10 h-10 rounded-xl transition-colors ${
@@ -331,14 +338,17 @@ export function Header() {
                 })}
 
                 <div className="pt-2">
-                  <Link
-                    href={ROUTES.contact}
+                  <a
+                    href={WHATSAPP_ORCAMENTO}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-whatsapp-source="menu_celular"
                     onClick={() => setMobileMenuOpen(false)}
                     className="w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-brand-vibrant to-[#9933FF]"
                   >
-                    Falar com especialista
+                    Pedir orçamento no WhatsApp
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  </a>
                 </div>
               </div>
             </div>

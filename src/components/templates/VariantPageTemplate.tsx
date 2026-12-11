@@ -1,5 +1,6 @@
 import type { Solution, SolutionVariant } from '@/data/solutions'
 import { PaginaSolucao } from '@/components/solucao/PaginaSolucao'
+import { DadosSolucao } from './DadosSolucao'
 
 // Mantido com o mesmo nome e as mesmas props para não mexer nas páginas;
 // o visual agora vem de PaginaSolucao (mesma linguagem da home).
@@ -11,5 +12,10 @@ interface VariantPageTemplateProps {
 }
 
 export function VariantPageTemplate({ solution, variant, parentLink }: VariantPageTemplateProps) {
-  return <PaginaSolucao solucao={solution} variante={variant} basePath={parentLink.href} />
+  return (
+    <>
+      <DadosSolucao solution={solution} variant={variant} />
+      <PaginaSolucao solucao={solution} variante={variant} basePath={parentLink.href} />
+    </>
+  )
 }

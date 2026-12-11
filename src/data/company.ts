@@ -10,9 +10,9 @@ import { getCommercialNumber } from './contacts'
 
 export const company = {
   name: '4Core',
-  tagline: 'Especialista em controle de ponto e acesso.',
-  description: 
-    'Consultoria técnica especializada em controle de ponto, acesso e conformidade trabalhista. Entregamos relógio de ponto + software com implementação correta, integração limpa e suporte que realmente resolve.',
+  tagline: 'Relógio de ponto e controle de acesso em Curitiba.',
+  description:
+    'A 4Core fornece e instala relógio de ponto (facial, digital, cartão e QR Code), ponto no celular e na web, catracas, controle de acesso e bastão de ronda em Curitiba e região metropolitana. Configura o sistema de ponto, integra com a folha de pagamento e acompanha o fechamento do ponto todo mês, dentro da Portaria 671.',
   email: 'contato@4core.site',
   phone: '+55 41 98847-6431', // comercial (o suporte é o de src/lib/constants/contacts.ts)
   whatsapp: getCommercialNumber(), // Números comerciais alternados

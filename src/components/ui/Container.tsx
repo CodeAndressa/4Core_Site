@@ -19,7 +19,7 @@ export function Container({
   return (
     <Component
       className={cn(
-        !clean && 'max-w-7xl mx-auto px-6 md:px-8',
+        !clean && 'max-w-[1760px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16',
         className
       )}
       {...props}

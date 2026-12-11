@@ -34,7 +34,7 @@ export function PaginaContato() {
               Fale direto com <span className="text-purple-300">quem resolve.</span>
             </PalavrasSobem>
           </h1>
-          <p className="mt-4 max-w-xl text-base text-white/70 sm:text-lg">Escolha o assunto. Cada caminho cai com a sócia certa.</p>
+          <p className="mt-4 max-w-xl text-base text-white/70 sm:text-lg">Escolha o assunto e fale direto com a área certa.</p>
 
           <div className="mt-8 grid gap-4 lg:grid-cols-3">
             <Reveal className="flex flex-col rounded-[28px] border border-white/10 bg-white/[0.06] p-5 backdrop-blur-md">

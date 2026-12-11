@@ -210,7 +210,7 @@ function Modelos({
         <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-brand-deep md:text-5xl">{titulo}</h2>
       </div>
       <div
-        className={`mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:px-8 lg:mx-auto lg:grid lg:max-w-6xl ${COLUNAS[Math.min(lista.length, 4)]} lg:overflow-visible`}
+        className={`mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:px-8 lg:mx-auto lg:grid lg:max-w-[1760px] lg:px-12 xl:px-16 ${COLUNAS[Math.min(lista.length, 4)]} lg:overflow-visible`}
       >
         {lista.map((v) => (
           <div key={v.slug} className="w-[78vw] max-w-[320px] shrink-0 snap-start lg:w-auto lg:max-w-none">

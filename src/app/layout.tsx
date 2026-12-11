@@ -9,6 +9,8 @@ import { MarketingPixels } from '@/components/tracking/MarketingPixels'
 import { SITE_URL } from '@/lib/constants'
 import { company } from '@/data/company'
 import { commercialContacts } from '@/data/contacts'
+import { solutions } from '@/data/solutions'
+import { CONTACTS } from '@/lib/constants/contacts'
 
 const inter = Inter({
   variable: '--font-inter',
@@ -29,11 +31,11 @@ export const metadata: Metadata = {
     canonical: './',
   },
   title: {
-    default: '4Core - Especialista em controle de ponto e acesso',
+    default: 'Relógio de ponto e controle de acesso em Curitiba | 4Core',
     template: '%s - 4Core',
   },
   description:
-    'Relógio de ponto + software: a solução completa para controle de jornada e acesso. Consultoria especializada para RH e departamento pessoal.',
+    'Relógio de ponto, ponto no celular, catracas e controle de acesso em Curitiba e região. A 4Core instala, configura, liga à sua folha e acompanha o fechamento do ponto. Orçamento pelo WhatsApp.',
   keywords: [
     'controle de ponto',
     'relógio de ponto',
@@ -53,9 +55,9 @@ export const metadata: Metadata = {
     locale: 'pt_BR',
     siteName: '4Core',
     url: './',
-    title: '4Core - Especialista em controle de ponto e acesso',
+    title: 'Relógio de ponto e controle de acesso em Curitiba | 4Core',
     description:
-      'Relógio de ponto + software: a solução completa para controle de jornada e acesso. Consultoria especializada para RH e DP.',
+      'A 4Core instala relógio de ponto, catracas e controle de acesso, configura o sistema e acompanha o fechamento do ponto. Orçamento pelo WhatsApp.',
   },
   robots: {
     index: true,
@@ -86,6 +88,49 @@ const localBusinessJsonLd = {
     { '@type': 'AdministrativeArea', name: 'Região Metropolitana de Curitiba' },
   ],
   sameAs: [company.social.instagram, company.social.linkedin],
+  contactPoint: [
+    ...CONTACTS.comercial.map((c) => ({
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      telephone: c.tel.replace('tel:', ''),
+      areaServed: 'BR-PR',
+      availableLanguage: 'Portuguese',
+    })),
+    {
+      '@type': 'ContactPoint',
+      contactType: 'technical support',
+      telephone: CONTACTS.suporte.tel.replace('tel:', ''),
+      areaServed: 'BR-PR',
+      availableLanguage: 'Portuguese',
+    },
+  ],
+  knowsAbout: [
+    'Relógio de ponto eletrônico',
+    'Portaria 671',
+    'REP-P',
+    'REP-C',
+    'Ponto eletrônico web e celular',
+    'Catracas eletrônicas',
+    'Controle de acesso',
+    'Bastão de ronda',
+    'Integração do ponto com a folha de pagamento',
+  ],
+  // cada solução como serviço oferecido, com a página dela
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Soluções 4Core',
+    itemListElement: solutions.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: s.name,
+        description: s.tagline,
+        url: `${SITE_URL}/solucoes/${s.slug}`,
+        areaServed: { '@type': 'City', name: 'Curitiba' },
+        provider: { '@id': `${SITE_URL}/#empresa` },
+      },
+    })),
+  },
 }
 
 export default function RootLayout({
